@@ -1,0 +1,33 @@
+# Documentation Source Map
+
+## Purpose
+This page defines which repository files are the source of truth for each wiki page.
+
+## Source-To-Page Ownership
+- `README.md` -> `Project-Overview`, `Repository-Structure`
+- `LICENSE` -> `_Footer`
+- `infrastructure/networking.md`, `infrastructure/networks.md`, `infrastructure/mikrotik_config.md` -> `Infrastructure-Networking`
+- `infrastructure/hardware.md` -> `Infrastructure-Hardware`
+- `infrastructure/proxmox.md` -> `Infrastructure-Proxmox`
+- `infrastructure/nvr.md`, `infrastructure/cameras.md` -> `Infrastructure-NVR-and-Cameras`
+- `infrastructure/messaging.md` -> `Infrastructure-Messaging`
+- `infrastructure/switching.md`, `infrastructure/msn_switches.md` -> `Infrastructure-Switching`
+- `services/traefik.md` -> `Services-Traefik`
+- `services/unifi.md` -> `Services-UniFi`
+- `services/frigate.md` -> `Services-Frigate`
+- `services/mdns_repeater.md` -> `Services-mDNS-Repeater`
+- `storage/nas1.md` -> `Storage-NAS1`
+- `storage/nas2.md` -> `Storage-NAS2`
+- `homeassistant/README.md`, `homeassistant/configuration.yaml` -> `Home-Assistant-Architecture`
+- `homeassistant/automations.yaml`, `homeassistant/automations/*.yaml` -> `Home-Assistant-Automations`
+- `homeassistant/scripts.yaml`, `homeassistant/templates.yaml` -> `Home-Assistant-Scripts-and-Templates`
+- `homeassistant/dashboards/*.yaml`, `homeassistant/configuration.yaml` (`lovelace`) -> `Home-Assistant-Dashboards`
+- `homeassistant/blueprints/**` -> `Home-Assistant-Blueprints`
+- `homeassistant/packages/**` -> `Home-Assistant-Packages`
+- `homeassistant/zigbee_inventory.md`, `homeassistant/zwave_inventory.md`, `homeassistant/nest_protect_inventory.md`, `homeassistant/google_nest_inventory.md`, `homeassistant/smartthings_inventory.md`, `homeassistant/frigate_inventory.md` -> `Home-Assistant-Device-Inventories`
+- `homeassistant/docs_ha/radio_topology.md`, `homeassistant/docs_ha/frigate_setup.md`, `homeassistant/README.md` -> `Home-Assistant-Troubleshooting`
+- `scripts/sync_homeassistant_config.ps1` -> `Operations-Runbook`
+
+## Not-Yet-Documented Areas
+- `services/codeproject-ai.md` is linked in `README.md` but not present in the repo.
+- Root `README.md` quick link points to `infrastructure/unifi.md`; active file is `services/unifi.md`.
