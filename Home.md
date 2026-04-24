@@ -1,5 +1,7 @@
 # My Futuristic Home Wiki
 
+![My Futuristic Home Banner](https://raw.githubusercontent.com/zlatko-lakisic/My-Futuristic-Home/main/assets/banner.png)
+
 This wiki is the operational and architectural reference for the full `My-Futuristic-Home` project.
 
 ## Start Here
