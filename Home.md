@@ -31,6 +31,7 @@ This wiki is the operational and architectural reference for the full `My-Futuri
 - [Home Assistant Dashboards](Home-Assistant-Dashboards)
 - [Home Assistant Blueprints](Home-Assistant-Blueprints)
 - [Home Assistant Packages](Home-Assistant-Packages)
+- [Home Assistant Irrigation & AI Watering](Home-Assistant-Irrigation-AI-Watering)
 - [Home Assistant Device Inventories](Home-Assistant-Device-Inventories)
 - [Home Assistant Troubleshooting](Home-Assistant-Troubleshooting)
 

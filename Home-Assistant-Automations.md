@@ -8,6 +8,7 @@ Document automation organization and high-impact automation domains.
 - `homeassistant/automations/01_core_automations.yaml`
 - `homeassistant/automations/02_ai_and_notifications.yaml`
 - `homeassistant/automations/03_operations_and_presence.yaml`
+- `homeassistant/automations/03_bhyve_ai_dusk_watering.yaml` — sunset trigger → `script.ai_dusk_sequential_watering` (see [Home Assistant Irrigation & AI Watering](Home-Assistant-Irrigation-AI-Watering))
 - `homeassistant/automations/04_living_room_climate_exclusivity.yaml`
 
 ## How It Works
@@ -28,5 +29,6 @@ Document automation organization and high-impact automation domains.
 
 ## Related
 - [Home Assistant Scripts and Templates](Home-Assistant-Scripts-and-Templates)
+- [Home Assistant Irrigation & AI Watering](Home-Assistant-Irrigation-AI-Watering)
 - [Home Assistant Blueprints](Home-Assistant-Blueprints)
 - [Services Frigate](Services-Frigate)

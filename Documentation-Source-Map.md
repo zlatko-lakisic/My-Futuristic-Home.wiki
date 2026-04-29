@@ -23,10 +23,11 @@ This page defines which repository files are the source of truth for each wiki p
 - `homeassistant/scripts.yaml`, `homeassistant/templates.yaml` -> `Home-Assistant-Scripts-and-Templates`
 - `homeassistant/dashboards/*.yaml`, `homeassistant/configuration.yaml` (`lovelace`) -> `Home-Assistant-Dashboards`
 - `homeassistant/blueprints/**` -> `Home-Assistant-Blueprints`
-- `homeassistant/packages/**` -> `Home-Assistant-Packages`
+- `homeassistant/packages/**` -> `Home-Assistant-Packages`, [Home Assistant Irrigation & AI Watering](Home-Assistant-Irrigation-AI-Watering) (packages `ai_dusk_sequential_watering_script`, `rest_command_ai_watering`, `bhyve_manual_zone_resolve`)
 - `homeassistant/zigbee_inventory.md`, `homeassistant/zwave_inventory.md`, `homeassistant/nest_protect_inventory.md`, `homeassistant/google_nest_inventory.md`, `homeassistant/smartthings_inventory.md`, `homeassistant/frigate_inventory.md` -> `Home-Assistant-Device-Inventories`
 - `homeassistant/docs_ha/radio_topology.md`, `homeassistant/docs_ha/frigate_setup.md`, `homeassistant/README.md` -> `Home-Assistant-Troubleshooting`
 - `scripts/sync_homeassistant_config.ps1` -> `Operations-Runbook`
+- `homeassistant/automations/03_bhyve_ai_dusk_watering.yaml`, `homeassistant/dashboards/backyard.yaml` (irrigation/soil sections) -> [Home Assistant Irrigation & AI Watering](Home-Assistant-Irrigation-AI-Watering)
 
 ## Not-Yet-Documented Areas
 - `services/codeproject-ai.md` is linked in `README.md` but not present in the repo.

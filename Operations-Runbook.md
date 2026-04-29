@@ -29,4 +29,5 @@ This runbook covers the safe workflow for syncing Home Assistant configuration b
 
 ## Related
 - [Home Assistant Architecture](Home-Assistant-Architecture)
+- [Home Assistant Irrigation & AI Watering](Home-Assistant-Irrigation-AI-Watering) — deploy before validating dusk watering or irrigation dashboard edits
 - [Home Assistant Troubleshooting](Home-Assistant-Troubleshooting)

@@ -8,6 +8,8 @@ Document script/template patterns that drive AI notifications, climate control, 
 - `homeassistant/templates.yaml`
 - `homeassistant/mqtt.yaml`
 
+BHyve helpers (`bhyve_start_selected_zone`, `bhyve_stop_selected_zone`, `bhyve_toggle_selected_zone`) call **`bhyve.start_watering`** / **`stop_watering`** with **`minutes | int`**. The consolidated dusk pipeline lives in **`packages/ai_dusk_sequential_watering_script.yaml`** instead of `scripts.yaml`; see [Home Assistant Irrigation & AI Watering](Home-Assistant-Irrigation-AI-Watering).
+
 ## How It Works
 - `process_ai_analysis_and_notification` orchestrates:
   - stream analysis via `llmvision.stream_analyzer`
@@ -30,3 +32,4 @@ Document script/template patterns that drive AI notifications, climate control, 
 ## Related
 - [Home Assistant Automations](Home-Assistant-Automations)
 - [Home Assistant Packages](Home-Assistant-Packages)
+- [Home Assistant Irrigation & AI Watering](Home-Assistant-Irrigation-AI-Watering)

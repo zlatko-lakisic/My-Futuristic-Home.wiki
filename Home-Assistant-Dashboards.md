@@ -10,6 +10,12 @@ Document Lovelace dashboard structure and route conventions.
 - `homeassistant/dashboards/torrents.yaml`
 - `homeassistant/configuration.yaml` (`lovelace.dashboards`)
 
+### Backyard irrigation & soil moisture
+
+`backyard.yaml` includes **BHyve zone tiles** (must use current **`valve.*`** entity IDs) and a **SOIL MOISTURE** card (`custom:statistics-graph-chart-card`, `chart_mode: ranking`). Ranking charts draw on a canvas; contrast fixes use explicit axis/state colors and **`card_mod`** CSS variables when theme text is illegible on dark cards.
+
+See [Home Assistant Irrigation & AI Watering](Home-Assistant-Irrigation-AI-Watering) for concepts and troubleshooting.
+
 ## How It Works
 - Dashboards are YAML-mode pages registered under custom Lovelace dashboard keys.
 - Navigation paths and notification click paths must reference the active dashboard key.
@@ -29,4 +35,5 @@ Document Lovelace dashboard structure and route conventions.
 
 ## Related
 - [Home Assistant Automations](Home-Assistant-Automations)
+- [Home Assistant Irrigation & AI Watering](Home-Assistant-Irrigation-AI-Watering)
 - [Infrastructure NVR and Cameras](Infrastructure-NVR-and-Cameras)

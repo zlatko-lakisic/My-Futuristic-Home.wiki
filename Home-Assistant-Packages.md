@@ -10,6 +10,8 @@ Document package-based config modules and deployment caveats.
 - `homeassistant/packages/qbittorrent_speed_k.yaml`
 - `homeassistant/packages/axis_frigate_gauge_sensors.yaml`
 - `homeassistant/packages/bhyve_manual_zone_resolve.yaml`
+- `homeassistant/packages/ai_dusk_sequential_watering_script.yaml` — script entity `script.ai_dusk_sequential_watering`
+- `homeassistant/packages/rest_command_ai_watering.yaml` — OpenWeatherMap, Open-Meteo, Recorder history, Ollama chat; helper-backed HA API token header
 
 ## How It Works
 - Packages are loaded through `configuration.yaml` package include mapping.
@@ -28,4 +30,5 @@ Document package-based config modules and deployment caveats.
 
 ## Related
 - [Home Assistant Architecture](Home-Assistant-Architecture)
+- [Home Assistant Irrigation & AI Watering](Home-Assistant-Irrigation-AI-Watering)
 - [Home Assistant Troubleshooting](Home-Assistant-Troubleshooting)
