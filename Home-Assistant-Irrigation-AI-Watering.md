@@ -1,5 +1,7 @@
 # Home Assistant: Irrigation & AI Dusk Watering
 
+![Smart garden — irrigation & AI watering banner](assets/smart_garden_banner.png)
+
 ## Purpose
 
 This page documents the **AI-assisted dusk irrigation pipeline**, **BHyve zone control**, and related **dashboard** work. It explains **what** is implemented in the repo, **how** the pieces fit together, and **why** those choices matter for real yards, real hardware, and real weather—not only for Home Assistant mechanics.

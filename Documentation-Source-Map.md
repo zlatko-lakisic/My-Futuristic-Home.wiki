@@ -3,6 +3,9 @@
 ## Purpose
 This page defines which repository files are the source of truth for each wiki page.
 
+## Wiki-only assets
+Images committed only to **this wiki repo** (not the main `My-Futuristic-Home` repo) live under **`assets/`**. Example: `assets/smart_garden_banner.png` is referenced from [Home Assistant Irrigation & AI Watering](Home-Assistant-Irrigation-AI-Watering).
+
 ## Source-To-Page Ownership
 - `README.md` -> `Project-Overview`, `Repository-Structure`
 - `LICENSE` -> `_Footer`
