@@ -21,6 +21,12 @@ This page documents the **AI-assisted dusk irrigation pipeline**, **BHyve zone c
 
 ## High-level architecture
 
+Visual overview of how data flows from weather and Home Assistant into the LLM plan and out to BHyve zones:
+
+![Smart garden — AI watering pipeline flow](assets/smart_garden_flow.png)
+
+The same idea in an editable diagram (useful if the image above does not load):
+
 ```mermaid
 flowchart LR
   subgraph inputs [Inputs]
