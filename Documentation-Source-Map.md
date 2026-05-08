@@ -23,7 +23,7 @@ Images committed only to **this wiki repo** (not the main `My-Futuristic-Home` r
 - `storage/nas2.md` -> `Storage-NAS2`
 - `homeassistant/README.md`, `homeassistant/configuration.yaml` -> `Home-Assistant-Architecture`
 - `homeassistant/automations.yaml`, `homeassistant/automations/*.yaml` -> `Home-Assistant-Automations`
-- `homeassistant/scripts.yaml`, `homeassistant/templates.yaml` -> `Home-Assistant-Scripts-and-Templates`
+- `homeassistant/scripts.yaml`, `homeassistant/templates.yaml`, `homeassistant/scripts/*.yaml` (optional fragments mirrored from live `config/scripts/`) -> `Home-Assistant-Scripts-and-Templates`
 - `homeassistant/dashboards/*.yaml`, `homeassistant/configuration.yaml` (`lovelace`) -> `Home-Assistant-Dashboards`
 - `homeassistant/blueprints/**` -> `Home-Assistant-Blueprints`
 - `homeassistant/packages/**` -> `Home-Assistant-Packages`, [Home Assistant Irrigation & AI Watering](Home-Assistant-Irrigation-AI-Watering) (packages `ai_dusk_sequential_watering_script`, `rest_command_ai_watering`, `bhyve_manual_zone_resolve`)

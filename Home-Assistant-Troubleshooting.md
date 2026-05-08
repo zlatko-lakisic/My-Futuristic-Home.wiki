@@ -30,6 +30,14 @@ Provide a practical checklist for diagnosing configuration, automation, and inte
 - AI notifications degraded: confirm Frigate events, LLM script execution, and notify service mapping.
 - Discovery/device flakiness: inspect radio topology, bridge repeaters, and protocol-specific coordinator health.
 
+### Mikrotik Router (HACS / `tomaae/homeassistant-mikrotik_router`)
+
+On **Home Assistant 2026.x** / **Python 3.14**, bundled **`librouteros`** expects **`login_method`** (singular) instead of **`login_methods`**, which produces: `connect() got an unexpected keyword argument 'login_methods'`. A **`KeyError`** for the API username in **`coordinator.get_access`** can follow bad or partial `/user` data. **Workaround:** track open fixes (e.g. [PR #484](https://github.com/tomaae/homeassistant-mikrotik_router/pull/484), [PR #489](https://github.com/tomaae/homeassistant-mikrotik_router/pull/489)) or patch `custom_components/mikrotik_router/` until merged. See upstream [Mikrotik Router](https://github.com/tomaae/homeassistant-mikrotik_router) repo.
+
+### Backyard dashboard “Entity not found” on BHyve tiles
+
+Usually a **stale Lovelace** reference (YAML on disk not deployed) or an entity that **migrated** from `valve.*` to **`switch.*`**. Confirm the entity exists in **States**; align `backyard.yaml` and run [Operations Runbook](Operations-Runbook) **Push**.
+
 ## Related
 - [Operations Runbook](Operations-Runbook)
 - [Home Assistant Packages](Home-Assistant-Packages)

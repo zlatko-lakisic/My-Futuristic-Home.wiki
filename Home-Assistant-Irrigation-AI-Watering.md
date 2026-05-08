@@ -67,6 +67,7 @@ flowchart LR
 | Manual UI: friendly zone label → valve entity | `homeassistant/packages/bhyve_manual_zone_resolve.yaml` |
 | Sunset automation (calls script) | `homeassistant/automations/03_bhyve_ai_dusk_watering.yaml` |
 | Manual start/stop/toggle scripts | `homeassistant/scripts.yaml` (`bhyve_start_selected_zone`, etc.) |
+| Optional script fragments (mirrored from live `config/scripts/`, merged via `scripts.yaml`) | `homeassistant/scripts/*.yaml` (e.g. `ai_dusk_sequential_watering.yaml`, `bhyve_*.yaml`, `process_ai_analysis_and_notification.yaml`) |
 | Backyard dashboard (irrigation tiles, soil ranking card) | `homeassistant/dashboards/backyard.yaml` |
 | Package registration | `homeassistant/configuration.yaml` (`packages:` includes and `input_text` helpers where applicable) |
 
@@ -76,11 +77,25 @@ Live Home Assistant reads **`/config`** on the host. This project mirrors that v
 
 ## Core concepts
 
-### 1. Valve entities (`valve.*`) vs legacy `switch.*`
+### 1. Valve entities (`valve.*`) vs `switch.*`
 
-Home Assistant models irrigation zones as **valves** (open/closed, runtime semantics). The Orbit **bhyve** custom integration exposes zone control accordingly.
+Home Assistant models irrigation zones as **valves** (open/closed, runtime semantics). The Orbit **bhyve** integration usually exposes zones as **`valve.*`**.
 
-**Why it matters:** Dashboard tiles and scripts must target **`valve.<device>_zone`** entities. Older **`switch.*`** IDs leave tiles **Unavailable** after migration—the integration no longer exposes those entities for zones.
+**Why it matters:** Dashboard tiles should use **`valve.*`** where that is the entity Home Assistant exposes. **Exception:** some stations still appear only as **`switch.*`** (e.g. **Top Flowers** and **Zone 4** on the flower-garden timer). Those tiles must reference the **`switch`** entity ID or Lovelace shows **Entity not found**. After renames, confirm IDs in **Developer tools → States**.
+
+**Backyard dashboard — FLOWER BEDS & LAWN row (order, seven tiles):**
+
+| # | Label / role | Domain | Entity ID (example) |
+|---|----------------|--------|---------------------|
+| 1 | East lawn | valve | `valve.east_lawn_timer_east_lawn_zone_zone` |
+| 2 | East flower bed | valve | `valve.east_lawn_timer_flower_bed_zone_zone` |
+| 3 | Top flowers | switch | `switch.flower_garden_back_lawn_time_top_flowers` |
+| 4 | Back lawn | valve | `valve.flower_garden_back_lawn_time_back_lawn_zone_zone` |
+| 5 | Slope kitchen left | valve | `valve.flower_garden_back_lawn_time_slope_kitchen_left_zone` |
+| 6 | Front yard | valve | `valve.front_yard_controller_front_yard_zone` |
+| 7 | Zone 4 | switch | `switch.flower_garden_back_lawn_time_zone_4_zone` |
+
+**VEGETABLE GARDEN** row: three `valve.vegitable_garden_timer_*` zones (BHyve spelling **vegitable**); third tile is **zucchini & eggplant** (`valve.vegitable_garden_timer_zucchini_and_eggplant_zone_zone`).
 
 ### 2. Same hub, sequential stations (East Lawn + Flower Bed)
 
@@ -181,7 +196,7 @@ Dashboard **BHyve manual watering** uses **`input_select.bhyve_manual_zone`** an
 | Symptom | Likely cause | Direction |
 |--------|----------------|-----------|
 | 401 on history REST | Missing/expired token in `input_text.ai_watering_ha_api_token` | Regenerate long-lived token; keep under 255 chars |
-| Irrigation tiles **Unavailable** | Entity IDs still **`switch.*`** after valve migration | Update dashboard to **`valve.*`** IDs |
+| Irrigation tiles **Unavailable** / **Entity not found** | Wrong domain: zone is **`valve.*`** but tile still **`switch.*`**, or the inverse (some zones are **switch-only**) | Match each tile to **States**; use [dashboard doc](Home-Assistant-Dashboards) entity table |
 | Second zone “never appears” in Orbit app | Same-hub timing; commands too close | Confirm settle delay after `stop_watering`; confirm **`minutes`** int |
 | Script errors on JSON | LLM returned non-JSON or markdown | Check notification snippet; tighten prompt; templates use safe `from_json` |
 | Soil card text invisible | Canvas vs theme | `card_mod` theme vars + explicit axis/state colors |

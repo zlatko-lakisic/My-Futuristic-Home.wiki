@@ -10,11 +10,25 @@ Document Lovelace dashboard structure and route conventions.
 - `homeassistant/dashboards/torrents.yaml`
 - `homeassistant/configuration.yaml` (`lovelace.dashboards`)
 
+### Infrastructure (`infrastructure.yaml`)
+
+- **Physical servers & NVR cluster:** The HA host / Proxmox / Glances helper hosts use a **vertical-stack** so the “Home Assistant & VMs” subtitle and full-width **Glances** cards (including **Jetson Orin**, `sensor.omega_jetson_orin_*`) stack in one column.
+- **NVR vs GPU column:** The NVR block and **GPU MONITORING (NVIDIA)** column sit in a **`custom:layout-card`** grid. At **`max-width: 1100px`**, the grid uses a single column so the **GPU stack wraps under the NVR** stack on small screens.
+
 ### Backyard irrigation & soil moisture
 
-`backyard.yaml` includes **BHyve zone tiles** (must use current **`valve.*`** entity IDs) and a **SOIL MOISTURE** card (`custom:statistics-graph-chart-card`, `chart_mode: ranking`). Ranking charts draw on a canvas; contrast fixes use explicit axis/state colors and **`card_mod`** CSS variables when theme text is illegible on dark cards.
+`backyard.yaml` includes **BHyve zone tiles** and a **SOIL MOISTURE** card (`custom:statistics-graph-chart-card`, `chart_mode: ranking`). Prefer **`valve.*`** zone entities where the integration exposes them; **Orbit sometimes exposes a zone as `switch.*` only** (e.g. **Top Flowers**, **Zone 4** on the flower-garden timer)—those tiles must use the **switch** entity or Lovelace shows **Entity not found**. Reconcile tiles with **Developer tools → States** or `.storage/core.entity_registry` after any BHyve rename.
 
-See [Home Assistant Irrigation & AI Watering](Home-Assistant-Irrigation-AI-Watering) for concepts and troubleshooting.
+**IRRIGATION ZONES → FLOWER BEDS & LAWN** uses **seven** tiles (east lawn, east flower bed, top flowers, back lawn, slope kitchen left, front yard, zone 4). The vegetable row uses three **`valve.vegitable_garden_timer_*`** zones (third slot: **zucchini & eggplant**, not the removed `*_top_zone_zone` valve ID).
+
+Ranking charts draw on a canvas; contrast fixes use explicit axis/state colors and **`card_mod`** CSS variables when theme text is illegible on dark cards.
+
+See [Home Assistant Irrigation & AI Watering](Home-Assistant-Irrigation-AI-Watering) for concepts, entity table, and troubleshooting.
+
+### Recent updates (2026-05)
+
+- Infrastructure: Jetson Glances card; responsive NVR/GPU column; HA/VM column layout.
+- Backyard: BHyve entity IDs corrected; **`\\192.168.89.25\config`** and `homeassistant/` must stay in sync via [Operations Runbook](Operations-Runbook) **Push** after editing dashboards in Git, or **Pull** after editing on the HA host.
 
 ## How It Works
 - Dashboards are YAML-mode pages registered under custom Lovelace dashboard keys.

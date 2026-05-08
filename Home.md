@@ -10,6 +10,12 @@ This wiki is the operational and architectural reference for the full `My-Futuri
 - [Operations Runbook](Operations-Runbook)
 - [Documentation Source Map](Documentation-Source-Map)
 
+## Recent documentation updates (2026-05)
+
+- [Home Assistant Dashboards](Home-Assistant-Dashboards): infrastructure layout (Jetson Glances, responsive NVR/GPU), backyard **BHyve** tile entity rules and seven-tile lawn row.
+- [Home Assistant Troubleshooting](Home-Assistant-Troubleshooting): Mikrotik Router integration / `librouteros` **`login_method`** break; backyard tile **Entity not found**.
+- Repo: `homeassistant/automations/03_bhyve_ai_dusk_watering.yaml`, `homeassistant/scripts/` fragments synced from live config; always **Push/Pull** per [Operations Runbook](Operations-Runbook).
+
 ## Infrastructure
 - [Infrastructure Networking](Infrastructure-Networking)
 - [Infrastructure Hardware](Infrastructure-Hardware)
