@@ -1,214 +1,223 @@
-# Home Assistant: Irrigation & AI Dusk Watering
+# Home Assistant: Irrigation & AI Watering
 
 ![Smart garden — irrigation & AI watering banner](assets/smart_garden_banner.png)
 
 ## Purpose
 
-This page documents the **AI-assisted dusk irrigation pipeline**, **BHyve zone control**, and related **dashboard** work. It explains **what** is implemented in the repo, **how** the pieces fit together, and **why** those choices matter for real yards, real hardware, and real weather—not only for Home Assistant mechanics.
+Documents the **current** garden irrigation stack: HACS **Agentic Watering**, site zone catalogs, dusk/dawn blueprints, BHyve actuation, MQTT resume, backyard dashboard, and the **Jetson** OpenAI-compatible LLM endpoint from **Agentic Orchestration**.
 
-**Audience:** future you, operators, and anyone debugging watering behavior months later.
+**Audience:** operators debugging watering months later.
 
 ---
 
-## What we are optimizing for (real world)
+## Related repositories
 
-- **Right amount of water:** Enough for plants and lawn health, not so much that we waste water, encourage disease, or saturate slopes.
-- **Trustworthy automation:** Plans should reflect **recent rain**, **soil trends**, and **forecast**, not a fixed timer every night.
-- **Observable behavior:** When something fails (API, hub, LLM), it should be diagnosable from HA—not a silent no-op in the Orbit app.
-- **Hardware reality:** Orbit BHyve controllers expose **zones** that share **one hub**; cloud/WebSocket commands need **time to settle** between stations. Ignoring that produces “HA ran the script but the app never showed zone 2.”
+| Repo | Role |
+|------|------|
+| [My-Futuristic-Home](https://github.com/zlatko-lakisic/My-Futuristic-Home) | Site YAML (`includes/`, instance package, dashboards, sync script) |
+| [hacs-agentic-watering](https://github.com/zlatko-lakisic/hacs-agentic-watering) | HACS integration, blueprint, generic script + REST packages (**v1.2.0** on HA) |
+| [agentic-orchestration](https://github.com/zlatko-lakisic/agentic-orchestration) | Jetson k3s coordinator / Ollama / plant-knowledge MCP |
+| [hacs-msnswitch](https://github.com/zlatko-lakisic/hacs-msnswitch) | Power watchdogs including **Omega Jetson** outlet (**v1.0.6** on HA) |
+| [docker-infrastructure](https://git.omega-it.solutions/omegait/docker-infrastructure.git) | Traefik + Warpgate for `ai-orchestrator.mostardesigns.com` |
+
+In-repo deep dives:
+
+- [`homeassistant/docs_ha/garden_agentic_watering.md`](https://github.com/zlatko-lakisic/My-Futuristic-Home/blob/main/homeassistant/docs_ha/garden_agentic_watering.md)
+- [`infrastructure/jetson_agentic_orchestration.md`](https://github.com/zlatko-lakisic/My-Futuristic-Home/blob/main/infrastructure/jetson_agentic_orchestration.md)
+- Plugin install: [hacs-agentic-watering docs/INSTALL.md](https://github.com/zlatko-lakisic/hacs-agentic-watering/blob/main/docs/INSTALL.md)
+
+---
+
+## What we are optimizing for
+
+- **Right amount of water** from weather + soil + zone profiles — not a fixed nightly timer.
+- **Trustworthy automation** with simulate mode and completion notifications that list **actual per-zone LLM decisions**.
+- **Observable / resumable runs** via MQTT retained snapshot after HA restarts.
+- **Hardware reality:** BHyve stations on a shared hub need settle time between `stop_watering` and the next `start_watering`.
 
 ---
 
 ## High-level architecture
 
-Visual overview of how data flows from weather and Home Assistant into the LLM plan and out to BHyve zones:
-
 ![Smart garden — AI watering pipeline flow](assets/smart_garden_flow.png)
-
-The same idea in an editable diagram (useful if the image above does not load):
 
 ```mermaid
 flowchart LR
   subgraph inputs [Inputs]
     OWM[OpenWeatherMap forecast]
-    OM[Open-Meteo past rain grid]
+    OM[Open-Meteo past precip 72h]
     REC[Recorder soil + valve history]
-    HA_API[HA REST with Bearer token]
   end
   subgraph brain [Planning]
-    OL[Ollama chat completions]
-    PLAN[Per-zone minutes JSON]
+    BP[HACS blueprint]
+    SCR[script.ai_sequential_watering]
+    LLM[OpenAI-compat chat on Jetson]
   end
   subgraph act [Actuation]
-    SEQ[Sequential repeat over zones]
-    BHYVE[bhyve.start_watering / stop_watering]
+    SEQ[Sequential zones]
+    BHYVE[bhyve.start / stop_watering]
+    MQTT[MQTT run snapshot]
   end
-  OWM --> OL
-  OM --> OL
-  REC --> OL
-  OL --> PLAN
-  PLAN --> SEQ
-  SEQ --> BHYVE
+  OWM --> SCR
+  OM --> SCR
+  REC --> SCR
+  BP --> SCR
+  SCR --> LLM
+  SCR --> SEQ --> BHYVE
+  SCR --> MQTT
 ```
 
-1. **Forecast** (OpenWeatherMap) and **past precipitation** (Open-Meteo hourly, summed) give different signals than “rain icon tomorrow”—past rain answers “did water actually reach the yard?”
-2. **Recorder history** supplies soil sensor curves and **valve open→closed** intervals so the model (and you) see recent watering, not guesswork.
-3. **Ollama** returns **strict JSON**: minutes per labeled zone; templates clamp minutes and map labels safely.
-4. **Sequential watering** runs zones **one after another** via `bhyve.start_watering` → wait → `bhyve.stop_watering` → **settle delay** → next zone.
+1. **Dusk** automation (sunset) and **dawn lawns** automation (sunrise, Jun 30–Sep 1) use blueprint `zlatko-lakisic/smart_sequential_watering.yaml`.
+2. Blueprint invokes **`script.ai_sequential_watering`** with site `zones` + helpers from `homeassistant/includes/`.
+3. Script: weather + history → optional baseline estimate → **per-zone LLM** (`0` skip or `2–25` minutes, probe-skip rules) → sequential BHyve.
+4. LLM URL: `https://ai-orchestrator.mostardesigns.com/v1/chat/completions` → Traefik → Jetson NodePort **30487** / host Ollama.
+5. MQTT topic `homeassistant/ai_watering/active_run_config` + resume automation after HA restart.
 
 ---
 
 ## Source of truth (repository paths)
 
-| Area | Files |
-|------|--------|
-| Main script (sequence, zones, LLM prompt, watering loop) | `homeassistant/packages/ai_dusk_sequential_watering_script.yaml` (defines `script.ai_dusk_sequential_watering`) |
-| REST commands (OWM, Open-Meteo, Recorder history, Ollama), helper for API token | `homeassistant/packages/rest_command_ai_watering.yaml` |
-| Manual UI: friendly zone label → valve entity | `homeassistant/packages/bhyve_manual_zone_resolve.yaml` |
-| Sunset automation (calls script) | `homeassistant/automations/03_bhyve_ai_dusk_watering.yaml` |
-| Manual start/stop/toggle scripts | `homeassistant/scripts.yaml` (`bhyve_start_selected_zone`, etc.) |
-| Optional script fragments (mirrored from live `config/scripts/`, merged via `scripts.yaml`) | `homeassistant/scripts/*.yaml` (e.g. `ai_dusk_sequential_watering.yaml`, `bhyve_*.yaml`, `process_ai_analysis_and_notification.yaml`) |
-| Backyard dashboard (irrigation tiles, soil ranking card) | `homeassistant/dashboards/backyard.yaml` |
-| Package registration | `homeassistant/configuration.yaml` (`packages:` includes and `input_text` helpers where applicable) |
+| Area | Location |
+|------|----------|
+| HACS packages (generic) | HA `custom_components/agentic_watering/packages/*` — from [hacs-agentic-watering](https://github.com/zlatko-lakisic/hacs-agentic-watering) |
+| Blueprint | `blueprints/automation/zlatko-lakisic/smart_sequential_watering.yaml` (HACS) |
+| Site instance helpers / resume / simulate | `homeassistant/packages/smart_sequential_watering_instance.yaml` |
+| Dusk zones | `homeassistant/includes/smart_watering_zones.yaml` (9 zones) |
+| Dawn lawns zones | `homeassistant/includes/smart_watering_lawns_zones.yaml` |
+| Blueprint inputs | `homeassistant/includes/smart_watering_*blueprint_input.yaml` |
+| Automations | `homeassistant/automations/03_bhyve_ai_dusk_watering.yaml`, `03b_ai_lawns_dawn_watering.yaml` |
+| Manual BHyve UI | `packages/bhyve_manual_zone_resolve.yaml` + scripts |
+| 7-day runtime charts | `packages/irrigation_zone_runtime_7d.yaml` |
+| Backyard dashboard | `homeassistant/dashboards/backyard.yaml` |
+| Package registration | `homeassistant/configuration.yaml` → `rest_command_ai_watering`, `smart_sequential_watering_script`, `smart_sequential_watering_instance` |
 
-Live Home Assistant reads **`/config`** on the host. This project mirrors that via **`\\192.168.89.25\config`**; Git changes under `homeassistant/` must be **deployed** with `scripts/sync_homeassistant_config.ps1` (see [Operations Runbook](Operations-Runbook)).
+Live HA: `/config` via Samba `\\192.168.89.25\config`. Deploy with `scripts/sync_homeassistant_config.ps1` ([Operations Runbook](Operations-Runbook)).
+
+---
+
+## Live entities (Jul 2026)
+
+| Entity | State / role |
+|--------|----------------|
+| `automation.ai_sequential_watering` | **on** — dusk |
+| `automation.ai_sequential_watering_east_kitchen_lawns_dawn` | **on** — dawn lawns (seasonal) |
+| `automation.ai_sequential_watering_resume_after_restart` | resume after HA start |
+| `script.ai_sequential_watering` | main pipeline (HACS) |
+| `script.ai_watering_simulate_test` | dry run |
+| `input_select.ai_dusk_watering_ollama_model` | model picker |
+| `sensor.ai_watering_active_run_config` | MQTT snapshot |
+
+**Legacy (ignore):** `script.ai_dusk_sequential_watering`, `automation.ai_dusk_sequential_watering`, `automation.bhyve_ai_dusk_sequential_watering` — **unavailable/restored** after HACS migration. Older wiki references to `packages/ai_dusk_sequential_watering_script.yaml` are obsolete.
 
 ---
 
 ## Core concepts
 
-### 1. Valve entities (`valve.*`) vs `switch.*`
+### 1. Valve vs switch entities
 
-Home Assistant models irrigation zones as **valves** (open/closed, runtime semantics). The Orbit **bhyve** integration usually exposes zones as **`valve.*`**.
+Prefer **`valve.*`** for BHyve zones. Some stations still appear only as **`switch.*`** (e.g. historical Top Flowers / Zone 4 naming). Dashboard tiles must match **Developer tools → States**. Corn zone in the catalog uses `valve.flower_garden_back_lawn_time_zone_4_zone` (valve domain).
 
-**Why it matters:** Dashboard tiles should use **`valve.*`** where that is the entity Home Assistant exposes. **Exception:** some stations still appear only as **`switch.*`** (e.g. **Top Flowers** and **Zone 4** on the flower-garden timer). Those tiles must reference the **`switch`** entity ID or Lovelace shows **Entity not found**. After renames, confirm IDs in **Developer tools → States**.
+### 2. Same-hub sequential stations
 
-**Backyard dashboard — FLOWER BEDS & LAWN row (order, seven tiles):**
+After `bhyve.stop_watering`, the HACS script applies a settle delay before the next start. Pass **`minutes` as int**.
 
-| # | Label / role | Domain | Entity ID (example) |
-|---|----------------|--------|---------------------|
-| 1 | East lawn | valve | `valve.east_lawn_timer_east_lawn_zone_zone` |
-| 2 | East flower bed | valve | `valve.east_lawn_timer_flower_bed_zone_zone` |
-| 3 | Top flowers | switch | `switch.flower_garden_back_lawn_time_top_flowers` |
-| 4 | Back lawn | valve | `valve.flower_garden_back_lawn_time_back_lawn_zone_zone` |
-| 5 | Slope kitchen left | valve | `valve.flower_garden_back_lawn_time_slope_kitchen_left_zone` |
-| 6 | Front yard | valve | `valve.front_yard_controller_front_yard_zone` |
-| 7 | Zone 4 | switch | `switch.flower_garden_back_lawn_time_zone_4_zone` |
+### 3. Weather signals
 
-**VEGETABLE GARDEN** row: three `valve.vegitable_garden_timer_*` zones (BHyve spelling **vegitable**); third tile is **zucchini & eggplant** (`valve.vegitable_garden_timer_zucchini_and_eggplant_zone_zone`).
+- OpenWeatherMap: forecast.
+- Open-Meteo: past precipitation window (**72h** in current REST package).
 
-### 2. Same hub, sequential stations (East Lawn + Flower Bed)
+### 4. Auth helpers
 
-Physically, **East Lawn** and **Flower Bed** often share **one BHyve timer** (`east_lawn_timer`). Each zone is a **station** on that device. Stopping manual watering sends a WebSocket payload that clears manual mode for the device; starting the **next** station **immediately** can be **ignored or invisible** in the Orbit app until the hub finishes processing.
+| Helper | Use |
+|--------|-----|
+| `input_text.ai_watering_ha_api_token` | Long-lived HA token for Recorder history (max **255**) |
+| `input_text.ai_watering_openweathermap_api_key` | OWM |
+| `input_text.ai_watering_llm_api_key` | Bearer for chat completions (if required) |
+| `input_select.ai_dusk_watering_ollama_model` | Model id sent in the chat payload |
 
-**Mitigation implemented:** After each `bhyve.stop_watering`, add a **fixed settle delay** (~45 seconds) before the next zone’s `start_watering`. Also pass **`minutes`** as an **integer** (`| int`) so the service receives the type the integration expects—matching manual scripts.
+### 5. Simulate mode
 
-**Why it matters in the field:** Without settle time, “iteration two never showed in the app” is a classic symptom—not necessarily a wrong entity ID.
+`script.ai_watering_simulate_test` (or `simulate: true`) runs LLM planning without opening valves.
 
-### 3. OpenWeatherMap forecast vs Open-Meteo **past** rain
+### 6. Completion notifications (plugin ≥ 1.2.0)
 
-- **OpenWeatherMap** (forecast API): good for **what might fall** in the next hours/days.
-- **Open-Meteo** (historical/grid hourly precipitation): approximates **what already fell** at your location.
-
-**Why it matters:** Forecast-only logic over-waters after a storm if the model never sees **verified recent rainfall**. Past-hour precipitation sums ground truth better than “cloudy tomorrow.”
-
-### 4. Recorder API & long-lived access token
-
-History REST (`/api/history/period/...`) requires authentication. A **long-lived access token** (Profile → Security) is stored in a helper—**not** as a fake `secrets.yaml` Bearer placeholder—because templates build `Authorization: Bearer {{ … }}` from **`input_text.ai_watering_ha_api_token`**.
-
-**Why it matters:**
-
-- **401 errors** if the token is missing or wrong—script still runs but soil/valve history is empty and plans degrade.
-- **`input_text` max length is 255** in Home Assistant; do not set `max: 500` on that helper—it will fail validation.
-
-### 5. LLM output as JSON (labels must match)
-
-The prompt requires **strict JSON** with zone **labels** identical to the YAML list (e.g. `Flower Bed`, not `Flower bed`). Templates parse chat output, strip markdown fences, and build a **label → minutes** map.
-
-**Why it matters:** Loose labels silently fall back to **default minutes** via `m.get(zone_label, 10)`, which looks “fine” but hides LLM typos. Prefer tight prompts and occasional inspection of the persistent notification **LLM plan** text.
-
-**Template robustness:** Prefer `from_json(default={})` (and mapping-vs-string checks) so partially wrapped or edge responses do not abort the whole script with opaque Jinja errors.
-
-### 6. Simulate mode (`simulate` field)
-
-When **`simulate: true`**, the script still gathers weather/history and calls Ollama, but **does not** open valves; the notification shows **planned** minutes per zone.
-
-**Why it matters:** Dry-run validation after changing prompts, models, or REST endpoints—without soaking the yard.
-
-### 7. Backyard “SOIL MOISTURE” card (Statistics Graph Chart Card)
-
-The card uses **`chart_mode: ranking`** (horizontal bars). Text is drawn on a **canvas** and inherits **theme CSS variables** (`--primary-text-color`, etc.). On dark panels, defaults can render **unreadable dark-on-dark** text.
-
-**Mitigations used:**
-
-- Explicit **`y_axis_color`** / **`state_color`** / **`pie_label_color`** (where applicable).
-- **`card_mod`** forcing **`--primary-text-color`** / **`--secondary-text-color`** on `:host` / `ha-card` so canvas-resolved colors stay light on charcoal backgrounds.
-- Removed an unused soil sensor row (**Peppers**) from the entity list to reduce clutter.
-
-**Why it matters:** Irrigation decisions are glanced at quickly; illegible labels defeat the purpose of the card.
+Notifications list **actual AI decisions** per zone (minutes or skip codes), not only the deterministic baseline estimate. Legend is documented in the [plugin wiki/README](https://github.com/zlatko-lakisic/hacs-agentic-watering).
 
 ---
 
-## Helpers & secrets (operational checklist)
+## Jetson LLM backend
 
-| Item | Role |
-|------|------|
-| `input_text.ai_watering_ha_api_token` | Long-lived JWT for Recorder/history REST calls; max **255** characters. |
-| `secret ollama_chat_model` | Chat completions model id for `POST …/v1/chat/completions` (not necessarily the same as an LLM Vision alias). |
-| OpenWeatherMap / other secrets | As referenced in `rest_command` definitions—never commit real values. |
+| Item | Value |
+|------|--------|
+| Host | `omega-jetson-orin.mostardesigns.com` / `172.16.90.20` |
+| SSH | `zlatko.lakisic@172.16.90.20` |
+| Checkout | `/var/projects/agentic-orchestration` |
+| Deploy | `bash …/scripts/jetson-deploy.sh` |
+| Coordinator | k3s NodePort **30487** (`agentic-orchestration` ns) |
+| Ollama | host `:11434` |
+| Public URL | `https://ai-orchestrator.mostardesigns.com` |
+
+Full page: [Infrastructure Jetson Agentic Orchestration](Infrastructure-Jetson-Agentic-Orchestration).
+
+**Ops note:** Align HA model helper options with models actually pulled on Jetson Ollama (as of Jul 2026 interrogation, host tags were primarily `llama3.2:3b` while HA still listed larger instruct models).
 
 ---
 
-## Automation
+## Automation summary
 
-- **Alias:** AI Dusk Sequential Watering  
-- **Trigger:** Sun **sunset** (see `homeassistant/automations/03_bhyve_ai_dusk_watering.yaml`)  
-- **Action:** `script.ai_dusk_sequential_watering` with default data (`simulate` defaults **false** unless passed).
-
-Ensure **`initial_state`** / disable flags match whether you want unattended nightly runs.
+| Automation | Trigger | Zones |
+|------------|---------|-------|
+| AI Sequential Watering at Dusk | sunset | Full catalog (`smart_watering_zones.yaml`) |
+| AI Sequential Watering at Dawn | sunrise, Jun 30–Sep 1 | East Lawn + Kitchen Lawn |
+| Resume after restart | HA start + `in_progress` | Remaining indices from MQTT snapshot |
 
 ---
 
 ## Operations
 
-### Deploy changes from Git to HA
+### Deploy site YAML
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts/sync_homeassistant_config.ps1
 ```
 
-Then reload YAML or restart HA so **`packages/`** and **`configuration.yaml`** merges apply.
+Reload YAML / scripts / REST as needed. **Do not restart HA** unless explicitly required for HACS component updates.
 
-### Cancel a long-running script
+### Upgrade HACS plugin
 
-While `script.ai_dusk_sequential_watering` is running, call **`script.turn_off`** on **`script.ai_dusk_sequential_watering`** (Developer tools → Actions).  
+HACS → Agentic Watering → Download → restart HA once. Package include paths stay the same.
 
-**Caveat:** aborting the script does **not** guarantee valves close—manually **`bhyve.stop_watering`** for the active zone if needed.
+### Cancel a run
 
-### Manual watering from the UI
+`script.turn_off` on `script.ai_sequential_watering`. Manually `bhyve.stop_watering` if a valve is still open.
 
-Dashboard **BHyve manual watering** uses **`input_select.bhyve_manual_zone`** and **`sensor.bhyve_zone_entity`** (from `bhyve_manual_zone_resolve`) plus duration; scripts in `scripts.yaml` mirror **`bhyve.start_watering`** patterns.
+### Manual watering UI
+
+`input_select.bhyve_manual_zone` + `sensor.bhyve_zone_entity` + BHyve scripts.
 
 ---
 
-## Troubleshooting (quick reference)
+## Troubleshooting
 
-| Symptom | Likely cause | Direction |
-|--------|----------------|-----------|
-| 401 on history REST | Missing/expired token in `input_text.ai_watering_ha_api_token` | Regenerate long-lived token; keep under 255 chars |
-| Irrigation tiles **Unavailable** / **Entity not found** | Wrong domain: zone is **`valve.*`** but tile still **`switch.*`**, or the inverse (some zones are **switch-only**) | Match each tile to **States**; use [dashboard doc](Home-Assistant-Dashboards) entity table |
-| Second zone “never appears” in Orbit app | Same-hub timing; commands too close | Confirm settle delay after `stop_watering`; confirm **`minutes`** int |
-| Script errors on JSON | LLM returned non-JSON or markdown | Check notification snippet; tighten prompt; templates use safe `from_json` |
-| Soil card text invisible | Canvas vs theme | `card_mod` theme vars + explicit axis/state colors |
-| “Simulation” only | `simulate: true` passed | Call script without simulate or default **false** |
+| Symptom | Direction |
+|---------|-----------|
+| 401 on history REST | Refresh `input_text.ai_watering_ha_api_token` (≤255 chars) |
+| LLM failures / wrong model | Check Jetson Ollama tags vs `input_select.ai_dusk_watering_ollama_model`; curl `http://172.16.90.20:11434/api/tags` |
+| Orchestrator UI down | `kubectl get pods -n agentic-orchestration`; `curl http://172.16.90.20:30487/api/ping` |
+| Second zone missing in Orbit app | Settle delay / minutes int |
+| Legacy `ai_dusk_*` entities unavailable | Expected after HACS cutover — use `ai_sequential_watering` |
+| MQTT snapshot unavailable | Broker + retained topic; resume automation clears stale `in_progress` |
 
 ---
 
 ## Related wiki pages
 
+- [Infrastructure Jetson Agentic Orchestration](Infrastructure-Jetson-Agentic-Orchestration)
 - [Home Assistant Packages](Home-Assistant-Packages)
 - [Home Assistant Dashboards](Home-Assistant-Dashboards)
 - [Home Assistant Scripts and Templates](Home-Assistant-Scripts-and-Templates)
 - [Home Assistant Automations](Home-Assistant-Automations)
+- [Home Assistant Blueprints](Home-Assistant-Blueprints)
 - [Operations Runbook](Operations-Runbook)
 - [Documentation Source Map](Documentation-Source-Map)
+- [Infrastructure Switching](Infrastructure-Switching) (MSNSwitch / Jetson power)

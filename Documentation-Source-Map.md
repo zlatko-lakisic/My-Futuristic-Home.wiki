@@ -6,6 +6,14 @@ This page defines which repository files are the source of truth for each wiki p
 ## Wiki-only assets
 Images committed only to **this wiki repo** (not the main `My-Futuristic-Home` repo) live under **`assets/`**. Examples on [Home Assistant Irrigation & AI Watering](Home-Assistant-Irrigation-AI-Watering): `assets/smart_garden_banner.png` (page header), `assets/smart_garden_flow.png` (pipeline diagram under *High-level architecture*).
 
+## External repos (not in My-Futuristic-Home tree)
+| Wiki / topic | Canonical repo |
+|--------------|----------------|
+| Agentic Watering HACS plugin | https://github.com/zlatko-lakisic/hacs-agentic-watering |
+| Agentic Orchestration / Jetson | https://github.com/zlatko-lakisic/agentic-orchestration |
+| MSNSwitch HACS | https://github.com/zlatko-lakisic/hacs-msnswitch |
+| Traefik / Warpgate / ai-orchestrator route | https://git.omega-it.solutions/omegait/docker-infrastructure.git |
+
 ## Source-To-Page Ownership
 - `README.md` -> `Project-Overview`, `Repository-Structure`
 - `LICENSE` -> `_Footer`
@@ -15,7 +23,8 @@ Images committed only to **this wiki repo** (not the main `My-Futuristic-Home` r
 - `infrastructure/nvr.md`, `infrastructure/cameras.md` -> `Infrastructure-NVR-and-Cameras`
 - `infrastructure/messaging.md` -> `Infrastructure-Messaging`
 - `infrastructure/switching.md`, `infrastructure/msn_switches.md` -> `Infrastructure-Switching`
-- `services/traefik.md` -> `Services-Traefik`
+- `infrastructure/jetson_agentic_orchestration.md` -> [Infrastructure Jetson Agentic Orchestration](Infrastructure-Jetson-Agentic-Orchestration)
+- `services/traefik.md` -> `Services-Traefik` (ai-orchestrator detail also in docker-infrastructure)
 - `services/unifi.md` -> `Services-UniFi`
 - `services/frigate.md` -> `Services-Frigate`
 - `services/mdns_repeater.md` -> `Services-mDNS-Repeater`
@@ -23,14 +32,14 @@ Images committed only to **this wiki repo** (not the main `My-Futuristic-Home` r
 - `storage/nas2.md` -> `Storage-NAS2`
 - `homeassistant/README.md`, `homeassistant/configuration.yaml` -> `Home-Assistant-Architecture`
 - `homeassistant/automations.yaml`, `homeassistant/automations/*.yaml` -> `Home-Assistant-Automations`
-- `homeassistant/scripts.yaml`, `homeassistant/templates.yaml`, `homeassistant/scripts/*.yaml` (optional fragments mirrored from live `config/scripts/`) -> `Home-Assistant-Scripts-and-Templates`
+- `homeassistant/scripts.yaml`, `homeassistant/templates.yaml`, `homeassistant/scripts/*.yaml` -> `Home-Assistant-Scripts-and-Templates`
 - `homeassistant/dashboards/*.yaml`, `homeassistant/configuration.yaml` (`lovelace`) -> `Home-Assistant-Dashboards`
-- `homeassistant/blueprints/**` -> `Home-Assistant-Blueprints`
-- `homeassistant/packages/**` -> `Home-Assistant-Packages`, [Home Assistant Irrigation & AI Watering](Home-Assistant-Irrigation-AI-Watering) (packages `ai_dusk_sequential_watering_script`, `rest_command_ai_watering`, `bhyve_manual_zone_resolve`)
+- `homeassistant/blueprints/**` + HACS blueprint under `custom_components/agentic_watering` / HA `blueprints/automation/zlatko-lakisic/` -> `Home-Assistant-Blueprints`
+- `homeassistant/packages/**`, `homeassistant/includes/smart_watering_*.yaml`, `homeassistant/docs_ha/garden_agentic_watering.md` -> `Home-Assistant-Packages`, [Home Assistant Irrigation & AI Watering](Home-Assistant-Irrigation-AI-Watering)
 - `homeassistant/zigbee_inventory.md`, `homeassistant/zwave_inventory.md`, `homeassistant/nest_protect_inventory.md`, `homeassistant/google_nest_inventory.md`, `homeassistant/smartthings_inventory.md`, `homeassistant/frigate_inventory.md` -> `Home-Assistant-Device-Inventories`
 - `homeassistant/docs_ha/radio_topology.md`, `homeassistant/docs_ha/frigate_setup.md`, `homeassistant/README.md` -> `Home-Assistant-Troubleshooting`
 - `scripts/sync_homeassistant_config.ps1` -> `Operations-Runbook`
-- `homeassistant/automations/03_bhyve_ai_dusk_watering.yaml`, `homeassistant/dashboards/backyard.yaml` (irrigation/soil sections) -> [Home Assistant Irrigation & AI Watering](Home-Assistant-Irrigation-AI-Watering)
+- `homeassistant/automations/03_bhyve_ai_dusk_watering.yaml`, `03b_ai_lawns_dawn_watering.yaml`, `homeassistant/dashboards/backyard.yaml` -> [Home Assistant Irrigation & AI Watering](Home-Assistant-Irrigation-AI-Watering)
 
 ## Not-Yet-Documented Areas
 - `services/codeproject-ai.md` is linked in `README.md` but not present in the repo.

@@ -13,6 +13,7 @@ Document the edge proxy responsible for ingress routing and certificate lifecycl
   1. ACME certificates are stored in `acme.json`.
   2. `traefik-certs-dumper` extracts PEM assets.
   3. Certificates are distributed through shared storage for internal service reuse.
+- **`ai-orchestrator.mostardesigns.com`:** Warpgate-authenticated UI plus LAN `/v1/*` bypass → Jetson `172.16.90.20:30487` (see [Infrastructure Jetson Agentic Orchestration](Infrastructure-Jetson-Agentic-Orchestration)). Authoritative compose docs: [docker-infrastructure](https://git.omega-it.solutions/omegait/docker-infrastructure.git).
 
 ## Operational Notes
 - Keep dashboard bound to internal perimeter interfaces.

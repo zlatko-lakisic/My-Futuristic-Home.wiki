@@ -4,13 +4,15 @@
 This page defines what each top-level directory owns and where to place new changes.
 
 ## Components / Files
-- `README.md`: high-level platform summary
-- `infrastructure/`: physical and logical infra docs (networking, switching, hardware, Proxmox, NVR)
-- `services/`: service-level docs for Traefik, UniFi, Frigate, mDNS repeater
+- `README.md`: high-level platform summary + related GitHub repo index
+- `infrastructure/`: physical and logical infra docs (networking, switching, hardware, Proxmox, NVR, **Jetson Agentic Orchestration**)
+- `services/`: service-level docs for Traefik (incl. ai-orchestrator), UniFi, Frigate, mDNS repeater
 - `storage/`: NAS platform documentation
-- `homeassistant/`: runtime HA configuration and HA-specific documentation
+- `homeassistant/`: runtime HA configuration and HA-specific documentation (`docs_ha/garden_agentic_watering.md`)
 - `scripts/`: operational tooling (sync and maintenance helpers)
 - `assets/`: media assets used by repository/wikilinks
+
+Sibling / external repos (not in this tree): [agentic-orchestration](https://github.com/zlatko-lakisic/agentic-orchestration), [hacs-agentic-watering](https://github.com/zlatko-lakisic/hacs-agentic-watering), [hacs-msnswitch](https://github.com/zlatko-lakisic/hacs-msnswitch), docker-infrastructure.
 
 ## How It Works
 - Markdown docs are the documentation source of truth.

@@ -1,21 +1,29 @@
 # Project Overview
 
 ## Purpose
-`My-Futuristic-Home` is a local-first smart home platform that combines segmented networking, self-hosted infrastructure, Home Assistant automations, and AI-assisted video analysis.
+`My-Futuristic-Home` is a local-first smart home platform that combines segmented networking, self-hosted infrastructure, Home Assistant automations, AI-assisted video analysis, and LLM-driven garden irrigation.
 
 ## Components / Files
 - Root entrypoint: `README.md`
 - Home Assistant scope: `homeassistant/`
-- Infra docs: `infrastructure/`
+- Infra docs: `infrastructure/` (includes Jetson Agentic Orchestration)
 - Services docs: `services/`
 - Storage docs: `storage/`
 - Operational scripts: `scripts/`
+
+## Related repos
+- https://github.com/zlatko-lakisic/My-Futuristic-Home
+- https://github.com/zlatko-lakisic/agentic-orchestration
+- https://github.com/zlatko-lakisic/hacs-agentic-watering
+- https://github.com/zlatko-lakisic/hacs-msnswitch
+- https://git.omega-it.solutions/omegait/docker-infrastructure.git
 
 ## How It Works
 - The network is split into perimeter, home LAN, home WiFi, and isolated IoT segments.
 - Home Assistant is the automation orchestrator and consumes sensors/events from local and cloud integrations.
 - Frigate + GPU-backed inference provide camera detection pipelines and notification triggers.
 - MQTT acts as a stable event bus between subsystems.
+- Garden watering uses [hacs-agentic-watering](https://github.com/zlatko-lakisic/hacs-agentic-watering) with LLM calls to the Jetson [agentic-orchestration](https://github.com/zlatko-lakisic/agentic-orchestration) endpoint.
 
 ## Operational Notes
 - Source-controlled Home Assistant config lives in `homeassistant/`.

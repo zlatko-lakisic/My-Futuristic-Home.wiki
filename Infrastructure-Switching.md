@@ -20,7 +20,7 @@ Document switch-tier responsibilities and critical port mappings used by core se
 ## Troubleshooting
 - Host unreachable on expected subnet: verify physical port and switch role mapping.
 - Adoption/discovery issues (AP/camera): check house LAN uplinks and controller-facing ports.
-- Recovery automation ineffective: validate MSNSwitch power paths and control endpoints.
+- Recovery automation ineffective: validate MSNSwitch power paths and control endpoints ([hacs-msnswitch](https://github.com/zlatko-lakisic/hacs-msnswitch)), including basement NAS2 / Omega Jetson outlets used by [Infrastructure Jetson Agentic Orchestration](Infrastructure-Jetson-Agentic-Orchestration).
 
 ## Related
 - [Infrastructure Networking](Infrastructure-Networking)

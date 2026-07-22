@@ -10,11 +10,20 @@ This wiki is the operational and architectural reference for the full `My-Futuri
 - [Operations Runbook](Operations-Runbook)
 - [Documentation Source Map](Documentation-Source-Map)
 
-## Recent documentation updates (2026-05)
+## Related GitHub / Git repos
+| Repo | URL |
+|------|-----|
+| My-Futuristic-Home | https://github.com/zlatko-lakisic/My-Futuristic-Home |
+| Agentic Orchestration (Jetson) | https://github.com/zlatko-lakisic/agentic-orchestration |
+| Agentic Watering (HACS) | https://github.com/zlatko-lakisic/hacs-agentic-watering |
+| MSNSwitch (HACS) | https://github.com/zlatko-lakisic/hacs-msnswitch |
+| Docker / Traefik stacks | https://git.omega-it.solutions/omegait/docker-infrastructure.git |
 
-- [Home Assistant Dashboards](Home-Assistant-Dashboards): infrastructure layout (Jetson Glances, responsive NVR/GPU), backyard **BHyve** tile entity rules and seven-tile lawn row.
-- [Home Assistant Troubleshooting](Home-Assistant-Troubleshooting): Mikrotik Router integration / `librouteros` **`login_method`** break; backyard tile **Entity not found**.
-- Repo: `homeassistant/automations/03_bhyve_ai_dusk_watering.yaml`, `homeassistant/scripts/` fragments synced from live config; always **Push/Pull** per [Operations Runbook](Operations-Runbook).
+## Recent documentation updates (2026-07)
+
+- [Home Assistant Irrigation & AI Watering](Home-Assistant-Irrigation-AI-Watering): rewritten for **HACS Agentic Watering** + Jetson LLM endpoint (replaces obsolete monolithic `ai_dusk_*` package docs).
+- [Infrastructure Jetson Agentic Orchestration](Infrastructure-Jetson-Agentic-Orchestration): live k3s / Ollama / Traefik ingress for `ai-orchestrator.mostardesigns.com`.
+- Repo mirrors: `homeassistant/docs_ha/garden_agentic_watering.md`, `infrastructure/jetson_agentic_orchestration.md`.
 
 ## Infrastructure
 - [Infrastructure Networking](Infrastructure-Networking)
@@ -23,6 +32,7 @@ This wiki is the operational and architectural reference for the full `My-Futuri
 - [Infrastructure NVR and Cameras](Infrastructure-NVR-and-Cameras)
 - [Infrastructure Messaging](Infrastructure-Messaging)
 - [Infrastructure Switching](Infrastructure-Switching)
+- [Infrastructure Jetson Agentic Orchestration](Infrastructure-Jetson-Agentic-Orchestration)
 
 ## Services
 - [Services Traefik](Services-Traefik)

@@ -29,5 +29,6 @@ This runbook covers the safe workflow for syncing Home Assistant configuration b
 
 ## Related
 - [Home Assistant Architecture](Home-Assistant-Architecture)
-- [Home Assistant Irrigation & AI Watering](Home-Assistant-Irrigation-AI-Watering) — deploy before validating dusk watering or irrigation dashboard edits
+- [Home Assistant Irrigation & AI Watering](Home-Assistant-Irrigation-AI-Watering) — deploy site YAML before validating dusk/dawn watering or irrigation dashboard edits; HACS plugin upgrades need HA restart
+- [Infrastructure Jetson Agentic Orchestration](Infrastructure-Jetson-Agentic-Orchestration) — LLM endpoint health for watering
 - [Home Assistant Troubleshooting](Home-Assistant-Troubleshooting)

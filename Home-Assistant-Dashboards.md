@@ -23,10 +23,11 @@ Document Lovelace dashboard structure and route conventions.
 
 Ranking charts draw on a canvas; contrast fixes use explicit axis/state colors and **`card_mod`** CSS variables when theme text is illegible on dark cards.
 
-See [Home Assistant Irrigation & AI Watering](Home-Assistant-Irrigation-AI-Watering) for concepts, entity table, and troubleshooting.
+See [Home Assistant Irrigation & AI Watering](Home-Assistant-Irrigation-AI-Watering) for HACS Agentic Watering, Jetson LLM endpoint, entity table, and troubleshooting. Jetson Glances cards are separate from orchestrator health — see [Infrastructure Jetson Agentic Orchestration](Infrastructure-Jetson-Agentic-Orchestration).
 
-### Recent updates (2026-05)
+### Recent updates (2026-07)
 
+- Irrigation docs aligned to HACS **Agentic Watering** + Jetson `ai-orchestrator` (not the old monolithic `ai_dusk_*` packages).
 - Infrastructure: Jetson Glances card; responsive NVR/GPU column; HA/VM column layout.
 - Backyard: BHyve entity IDs corrected; **`\\192.168.89.25\config`** and `homeassistant/` must stay in sync via [Operations Runbook](Operations-Runbook) **Push** after editing dashboards in Git, or **Pull** after editing on the HA host.
 
