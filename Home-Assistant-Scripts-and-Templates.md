@@ -1,41 +1,123 @@
 # Home Assistant Scripts and Templates
 
+Source of truth: [`homeassistant/docs_ha/scripts_catalog.md`](https://github.com/zlatko-lakisic/My-Futuristic-Home/blob/main/homeassistant/docs_ha/scripts_catalog.md)
+
+Catalog of Home Assistant scripts on the live system and how they fit the architecture.
+
+
 ## Purpose
-Document script/template patterns that drive AI notifications, climate control, irrigation, and helper entities.
 
-## Components / Files
-- `homeassistant/scripts.yaml`
-- `homeassistant/templates.yaml`
-- `homeassistant/mqtt.yaml`
+Scripts are the reusable action engines called by automations, blueprints, dashboards, and the climate template. This page lists each script, its source, and its callers.
 
-BHyve helpers (`bhyve_start_selected_zone`, `bhyve_stop_selected_zone`, `bhyve_toggle_selected_zone`) call **`bhyve.start_watering`** / **`stop_watering`** with **`minutes | int`**.
+## How scripts are loaded
 
-**Agentic watering pipeline:** `script.ai_sequential_watering` ships in the HACS package `custom_components/agentic_watering/packages/smart_sequential_watering_script.yaml`. Site dry-run helper: `script.ai_watering_simulate_test` in `packages/smart_sequential_watering_instance.yaml`. See [Home Assistant Irrigation & AI Watering](Home-Assistant-Irrigation-AI-Watering).
+```
+configuration.yaml
+  script: !include scripts.yaml
+        |
+        +-- process_ai_analysis_and_notification
+        +-- control_climate
+        +-- bhyve_start_selected_zone / stop / toggle
 
-## How It Works
-- `process_ai_analysis_and_notification` orchestrates:
-  - stream analysis via `llmvision.stream_analyzer`
-  - response text cleanup/normalization
-  - people-based mobile service resolution
-  - notification fan-out with fallback
-- `control_climate` provides entity-driven climate state transitions with off/cool/heat branches.
-- Template entities unify sensor state and expose normalized entities for dashboards/automations.
-- Irrigation script uses REST commands from the same HACS package (OWM, Open-Meteo, history, chat completions).
+homeassistant.packages:
+  smart_sequential_watering_script:
+    !include custom_components/agentic_watering/packages/smart_sequential_watering_script.yaml
+        |
+        +-- script.ai_sequential_watering   (HACS)
 
-## Operational Notes
-- Keep script field names stable for blueprint and automation compatibility.
-- Use template sensors to abstract raw integration differences.
-- Validate notification title/body formatting after any AI prompt/response changes.
-- Legacy `script.ai_dusk_sequential_watering` may remain unavailable after HACS migration.
+  smart_sequential_watering_instance:
+    !include packages/smart_sequential_watering_instance.yaml
+        |
+        +-- script.ai_watering_simulate_test
+```
 
-## Troubleshooting
-- Script runs but no notification: inspect generated notify service list and fallback branch.
-- Template entity missing: verify include wiring and template syntax.
-- Climate mode mismatch: confirm underlying entity IDs still match current integrations.
-- Watering LLM timeout: Jetson / Traefik path — [Infrastructure Jetson Agentic Orchestration](Infrastructure-Jetson-Agentic-Orchestration).
+Split copies under `homeassistant/scripts/*.yaml` mirror pieces of `scripts.yaml` for readability. Live HA loads **`scripts.yaml`** plus HACS/site packages above.
+
+## Architecture map
+
+```
+Automations / Lovelace / climate_template
+        |
+        v
+Scripts
+        |
+        +-- control_climate ----------> Nest + Midea entities
+        +-- process_ai_* -------------> llmvision + notify.mobile_app_*
+        +-- ai_sequential_watering ---> REST (weather/LLM) + BHyve services
+        +-- bhyve_*_selected_zone ----> bhyve.start_watering / stop_watering
+```
+
+## Active scripts
+
+| Entity | Source | Role | Typical callers |
+| :--- | :--- | :--- | :--- |
+| `script.control_climate` | `scripts.yaml` / `scripts/control_climate.yaml` | Off / cool / heat with Nest+Midea mutual exclusion | `climate.new_livingroom_climate` setters |
+| `script.process_ai_analysis_and_notification` | `scripts.yaml` / `scripts/process_ai_analysis_and_notification.yaml` | LLM Vision stream/image analysis, clean text, fan-out mobile notifications | Older gate/driveway notify automations; manual tests |
+| `script.ai_sequential_watering` | HACS package | Full dusk/dawn irrigation pipeline (weather, history, LLM minutes, sequential BHyve) | `automation.ai_sequential_watering*`, blueprint |
+| `script.ai_watering_simulate_test` | site instance package | Dry-run watering with `simulate: true` | Manual / dashboard test |
+| `script.bhyve_start_selected_zone` | `scripts.yaml` | Start zone from `input_select.bhyve_manual_zone` + duration helper | Backyard manual UI |
+| `script.bhyve_stop_selected_zone` | `scripts.yaml` | Stop selected zone | Backyard manual UI |
+| `script.bhyve_toggle_selected_zone` | `scripts.yaml` | Toggle selected zone open/closed | Backyard manual UI |
+
+## Legacy / unavailable scripts
+
+| Entity | Notes |
+| :--- | :--- |
+| `script.ai_dusk_sequential_watering` | Pre-HACS monolith. Replaced by `script.ai_sequential_watering` |
+| `script.bhyve_ai_dusk_sequential_watering` | Legacy alias path. Unavailable after cutover |
+
+Keep them out of new automations. Safe to ignore on the entity list.
+
+## Script details
+
+### `script.control_climate`
+
+Fields: `temperature`, `operation_mode` (`off` / `cool` / `heat`). Mode `single`.
+
+- **off:** Midea climate off, Midea power off, Nest off.
+- **cool:** Nest heat off if needed, Midea power on, set Midea cool + setpoint.
+- **heat:** Midea off, Nest heat + setpoint.
+
+Paired with exclusivity automations. See [Unified Climate Control](Home-Assistant-Unified-Climate-Control).
+
+### `script.process_ai_analysis_and_notification`
+
+Fields include camera entity, prompt, notification title, click URL, notify people, persistent notification flag. Mode `parallel`.
+
+Uses `llmvision` analysis, normalizes response text, resolves `notify.mobile_app_*` for selected people, and sends the push (with fallback). Gate blueprint instances prefer `llmvision.image_analyzer` inline, so this script is mainly the older notification path and driveway-style flows.
+
+### `script.ai_sequential_watering`
+
+Shipped by [hacs-agentic-watering](https://github.com/zlatko-lakisic/hacs-agentic-watering). Calls REST commands for OpenWeatherMap, Open-Meteo, HA history, and Jetson OpenAI-compatible chat completions, then runs BHyve zones sequentially. See [Garden Agentic Watering](Home-Assistant-Irrigation-AI-Watering).
+
+### BHyve manual scripts
+
+Resolve the selected zone via `packages/bhyve_manual_zone_resolve.yaml` (`sensor.bhyve_zone_entity`) and call Orbit BHyve services with integer minutes from `input_number.bhyve_manual_duration_minutes`.
+
+## Templates (related)
+
+`homeassistant/templates.yaml` and package templates define sensors/helpers consumed by dashboards and automations (not scripts themselves). MQTT binary sensors live in `mqtt.yaml`. Climate virtual entity is YAML `climate_template`, not a script.
 
 ## Related
-- [Home Assistant Automations](Home-Assistant-Automations)
-- [Home Assistant Packages](Home-Assistant-Packages)
-- [Home Assistant Irrigation & AI Watering](Home-Assistant-Irrigation-AI-Watering)
-- Plugin: https://github.com/zlatko-lakisic/hacs-agentic-watering
+
+- [Automations Catalog](Home-Assistant-Automations)
+- [HACS Plugins](Home-Assistant-HACS-Plugins)
+- [Unified Climate Control](Home-Assistant-Unified-Climate-Control)
+- [Garden Agentic Watering](Home-Assistant-Irrigation-AI-Watering)
+
+
+---
+
+## License
+This project is licensed under the MIT License.  
+See: [LICENSE](https://github.com/zlatko-lakisic/My-Futuristic-Home/blob/main/LICENSE)
+
+## Attribution
+- Copyright (c) 2026 `zlatko-lakisic`
+- Repository and documentation attribution: My Futuristic Home project by Zlatko Lakisic.
+
+## Professional Profile
+- LinkedIn: [https://www.linkedin.com/in/zlatko-lakisic/](https://www.linkedin.com/in/zlatko-lakisic/)
+
+## Quick Navigation
+[Home](Home) · [Home Assistant](Home-Assistant-Architecture) · [Infrastructure](Infrastructure-Networking) · [Services](Services-Traefik) · [Storage](Storage-NAS1)

@@ -27,9 +27,12 @@ This wiki is the operational and architectural reference for the full `My-Futuri
 - [Home Assistant NFC Entry](Home-Assistant-NFC-Entry): Yale/August locks and NFC tap-to-enter architecture (no operational secrets).
 - [Home Assistant Integrations Catalog](Home-Assistant-Integrations-Catalog): live map of every HA integration domain and what it is used for.
 - [Home Assistant Unified Climate Control](Home-Assistant-Unified-Climate-Control): Nest heat + Midea AC behind one living-room thermostat.
+- [Home Assistant Automations](Home-Assistant-Automations): full live automation catalog by architecture role.
+- [Home Assistant Scripts and Templates](Home-Assistant-Scripts-and-Templates): scripts catalog with sources and callers.
+- [Home Assistant HACS Plugins](Home-Assistant-HACS-Plugins): installed HACS integrations and Lovelace plugins.
 - [Home Assistant Irrigation & AI Watering](Home-Assistant-Irrigation-AI-Watering): rewritten for **HACS Agentic Watering** + Jetson LLM endpoint (replaces obsolete monolithic `ai_dusk_*` package docs).
 - [Infrastructure Jetson Agentic Orchestration](Infrastructure-Jetson-Agentic-Orchestration): live k3s / Ollama / Traefik ingress for `ai-orchestrator.mostardesigns.com`.
-- Repo mirrors: `homeassistant/docs_ha/garden_agentic_watering.md`, `infrastructure/jetson_agentic_orchestration.md`, plus the Device Networks docs under `homeassistant/docs_ha/`.
+- Repo mirrors under `homeassistant/docs_ha/` for Device Networks, integrations, climate, automations, scripts, and HACS.
 
 ## Infrastructure
 - [Infrastructure Networking](Infrastructure-Networking)
@@ -51,6 +54,7 @@ This wiki is the operational and architectural reference for the full `My-Futuri
 - [Home Assistant Architecture](Home-Assistant-Architecture)
 - [Home Assistant Automations](Home-Assistant-Automations)
 - [Home Assistant Scripts and Templates](Home-Assistant-Scripts-and-Templates)
+- [Home Assistant HACS Plugins](Home-Assistant-HACS-Plugins)
 - [Home Assistant Dashboards](Home-Assistant-Dashboards)
 - [Home Assistant Blueprints](Home-Assistant-Blueprints)
 - [Home Assistant Packages](Home-Assistant-Packages)

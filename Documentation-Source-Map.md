@@ -31,8 +31,8 @@ Images committed only to **this wiki repo** (not the main `My-Futuristic-Home` r
 - `storage/nas1.md` -> `Storage-NAS1`
 - `storage/nas2.md` -> `Storage-NAS2`
 - `homeassistant/README.md`, `homeassistant/configuration.yaml` -> `Home-Assistant-Architecture`
-- `homeassistant/automations.yaml`, `homeassistant/automations/*.yaml` -> `Home-Assistant-Automations`
-- `homeassistant/scripts.yaml`, `homeassistant/templates.yaml`, `homeassistant/scripts/*.yaml` -> `Home-Assistant-Scripts-and-Templates`
+- `homeassistant/automations.yaml`, `homeassistant/automations/*.yaml`, `homeassistant/docs_ha/automations_catalog.md` -> [Home Assistant Automations](Home-Assistant-Automations)
+- `homeassistant/scripts.yaml`, `homeassistant/templates.yaml`, `homeassistant/scripts/*.yaml`, `homeassistant/docs_ha/scripts_catalog.md` -> [Home Assistant Scripts and Templates](Home-Assistant-Scripts-and-Templates)
 - `homeassistant/dashboards/*.yaml`, `homeassistant/configuration.yaml` (`lovelace`) -> `Home-Assistant-Dashboards`
 - `homeassistant/blueprints/**` + HACS blueprint under `custom_components/agentic_watering` / HA `blueprints/automation/zlatko-lakisic/` -> `Home-Assistant-Blueprints`
 - `homeassistant/packages/**`, `homeassistant/includes/smart_watering_*.yaml`, `homeassistant/docs_ha/garden_agentic_watering.md` -> `Home-Assistant-Packages`, [Home Assistant Irrigation & AI Watering](Home-Assistant-Irrigation-AI-Watering)
@@ -43,6 +43,7 @@ Images committed only to **this wiki repo** (not the main `My-Futuristic-Home` r
 - `homeassistant/docs_ha/nfc_entry.md` -> [Home Assistant NFC Entry](Home-Assistant-NFC-Entry)
 - `homeassistant/docs_ha/integrations_catalog.md` -> [Home Assistant Integrations Catalog](Home-Assistant-Integrations-Catalog)
 - `homeassistant/docs_ha/unified_climate_control.md` -> [Home Assistant Unified Climate Control](Home-Assistant-Unified-Climate-Control)
+- `homeassistant/docs_ha/hacs_plugins.md` -> [Home Assistant HACS Plugins](Home-Assistant-HACS-Plugins)
 - `homeassistant/docs_ha/radio_topology.md`, `homeassistant/docs_ha/frigate_setup.md`, `homeassistant/README.md` -> `Home-Assistant-Troubleshooting`
 - `scripts/sync_homeassistant_config.ps1` -> `Operations-Runbook`
 - `homeassistant/automations/03_bhyve_ai_dusk_watering.yaml`, `03b_ai_lawns_dawn_watering.yaml`, `homeassistant/dashboards/backyard.yaml` -> [Home Assistant Irrigation & AI Watering](Home-Assistant-Irrigation-AI-Watering)
