@@ -37,6 +37,10 @@ Images committed only to **this wiki repo** (not the main `My-Futuristic-Home` r
 - `homeassistant/blueprints/**` + HACS blueprint under `custom_components/agentic_watering` / HA `blueprints/automation/zlatko-lakisic/` -> `Home-Assistant-Blueprints`
 - `homeassistant/packages/**`, `homeassistant/includes/smart_watering_*.yaml`, `homeassistant/docs_ha/garden_agentic_watering.md` -> `Home-Assistant-Packages`, [Home Assistant Irrigation & AI Watering](Home-Assistant-Irrigation-AI-Watering)
 - `homeassistant/zigbee_inventory.md`, `homeassistant/zwave_inventory.md`, `homeassistant/nest_protect_inventory.md`, `homeassistant/google_nest_inventory.md`, `homeassistant/smartthings_inventory.md`, `homeassistant/frigate_inventory.md` -> `Home-Assistant-Device-Inventories`
+- `homeassistant/docs_ha/zwave_network.md` -> [Home Assistant Z-Wave Network](Home-Assistant-Z-Wave-Network)
+- `homeassistant/docs_ha/zigbee_lighting_sensors.md` -> [Home Assistant Zigbee Lighting and Sensors](Home-Assistant-Zigbee-Lighting-and-Sensors)
+- `homeassistant/docs_ha/lorawan_perimeter.md` -> [Infrastructure LoRaWAN Perimeter](Infrastructure-LoRaWAN-Perimeter)
+- `homeassistant/docs_ha/nfc_entry.md` -> [Home Assistant NFC Entry](Home-Assistant-NFC-Entry)
 - `homeassistant/docs_ha/radio_topology.md`, `homeassistant/docs_ha/frigate_setup.md`, `homeassistant/README.md` -> `Home-Assistant-Troubleshooting`
 - `scripts/sync_homeassistant_config.ps1` -> `Operations-Runbook`
 - `homeassistant/automations/03_bhyve_ai_dusk_watering.yaml`, `03b_ai_lawns_dawn_watering.yaml`, `homeassistant/dashboards/backyard.yaml` -> [Home Assistant Irrigation & AI Watering](Home-Assistant-Irrigation-AI-Watering)

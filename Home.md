@@ -21,9 +21,13 @@ This wiki is the operational and architectural reference for the full `My-Futuri
 
 ## Recent documentation updates (2026-07)
 
+- [Home Assistant Z-Wave Network](Home-Assistant-Z-Wave-Network): live Z-Wave JS mesh inventory and mesh notes.
+- [Home Assistant Zigbee Lighting and Sensors](Home-Assistant-Zigbee-Lighting-and-Sensors): ZHA / SONOFF coordinator, IKEA lighting, Aqara presence.
+- [Infrastructure LoRaWAN Perimeter](Infrastructure-LoRaWAN-Perimeter): YoLink gate contacts and gate-open to AI camera summary workflow.
+- [Home Assistant NFC Entry](Home-Assistant-NFC-Entry): Yale/August locks and NFC tap-to-enter architecture (no operational secrets).
 - [Home Assistant Irrigation & AI Watering](Home-Assistant-Irrigation-AI-Watering): rewritten for **HACS Agentic Watering** + Jetson LLM endpoint (replaces obsolete monolithic `ai_dusk_*` package docs).
 - [Infrastructure Jetson Agentic Orchestration](Infrastructure-Jetson-Agentic-Orchestration): live k3s / Ollama / Traefik ingress for `ai-orchestrator.mostardesigns.com`.
-- Repo mirrors: `homeassistant/docs_ha/garden_agentic_watering.md`, `infrastructure/jetson_agentic_orchestration.md`.
+- Repo mirrors: `homeassistant/docs_ha/garden_agentic_watering.md`, `infrastructure/jetson_agentic_orchestration.md`, plus the four Device Networks docs under `homeassistant/docs_ha/`.
 
 ## Infrastructure
 - [Infrastructure Networking](Infrastructure-Networking)
@@ -33,6 +37,7 @@ This wiki is the operational and architectural reference for the full `My-Futuri
 - [Infrastructure Messaging](Infrastructure-Messaging)
 - [Infrastructure Switching](Infrastructure-Switching)
 - [Infrastructure Jetson Agentic Orchestration](Infrastructure-Jetson-Agentic-Orchestration)
+- [Infrastructure LoRaWAN Perimeter](Infrastructure-LoRaWAN-Perimeter)
 
 ## Services
 - [Services Traefik](Services-Traefik)
@@ -48,6 +53,9 @@ This wiki is the operational and architectural reference for the full `My-Futuri
 - [Home Assistant Blueprints](Home-Assistant-Blueprints)
 - [Home Assistant Packages](Home-Assistant-Packages)
 - [Home Assistant Irrigation & AI Watering](Home-Assistant-Irrigation-AI-Watering)
+- [Home Assistant Z-Wave Network](Home-Assistant-Z-Wave-Network)
+- [Home Assistant Zigbee Lighting and Sensors](Home-Assistant-Zigbee-Lighting-and-Sensors)
+- [Home Assistant NFC Entry](Home-Assistant-NFC-Entry)
 - [Home Assistant Device Inventories](Home-Assistant-Device-Inventories)
 - [Home Assistant Troubleshooting](Home-Assistant-Troubleshooting)
 
