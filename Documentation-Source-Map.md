@@ -41,6 +41,8 @@ Images committed only to **this wiki repo** (not the main `My-Futuristic-Home` r
 - `homeassistant/docs_ha/zigbee_lighting_sensors.md` -> [Home Assistant Zigbee Lighting and Sensors](Home-Assistant-Zigbee-Lighting-and-Sensors)
 - `homeassistant/docs_ha/lorawan_perimeter.md` -> [Infrastructure LoRaWAN Perimeter](Infrastructure-LoRaWAN-Perimeter)
 - `homeassistant/docs_ha/nfc_entry.md` -> [Home Assistant NFC Entry](Home-Assistant-NFC-Entry)
+- `homeassistant/docs_ha/integrations_catalog.md` -> [Home Assistant Integrations Catalog](Home-Assistant-Integrations-Catalog)
+- `homeassistant/docs_ha/unified_climate_control.md` -> [Home Assistant Unified Climate Control](Home-Assistant-Unified-Climate-Control)
 - `homeassistant/docs_ha/radio_topology.md`, `homeassistant/docs_ha/frigate_setup.md`, `homeassistant/README.md` -> `Home-Assistant-Troubleshooting`
 - `scripts/sync_homeassistant_config.ps1` -> `Operations-Runbook`
 - `homeassistant/automations/03_bhyve_ai_dusk_watering.yaml`, `03b_ai_lawns_dawn_watering.yaml`, `homeassistant/dashboards/backyard.yaml` -> [Home Assistant Irrigation & AI Watering](Home-Assistant-Irrigation-AI-Watering)
