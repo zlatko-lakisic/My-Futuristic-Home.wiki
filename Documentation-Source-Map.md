@@ -17,7 +17,7 @@ Images committed only to **this wiki repo** (not the main `My-Futuristic-Home` r
 ## Source-To-Page Ownership
 - `README.md` -> `Project-Overview`, `Repository-Structure`
 - `LICENSE` -> `_Footer`
-- `infrastructure/networking.md`, `infrastructure/networks.md`, `infrastructure/mikrotik_config.md` -> `Infrastructure-Networking`
+- `infrastructure/networking.md`, `infrastructure/networks.md`, `infrastructure/mikrotik_config.md`, `infrastructure/mikrotik_mostar_config.md`, `infrastructure/mikrotik_mostar_public_wan_ip.rsc` -> `Infrastructure-Networking`
 - `infrastructure/hardware.md` -> `Infrastructure-Hardware`
 - `infrastructure/proxmox.md` -> `Infrastructure-Proxmox`
 - `infrastructure/nvr.md`, `infrastructure/cameras.md` -> `Infrastructure-NVR-and-Cameras`
