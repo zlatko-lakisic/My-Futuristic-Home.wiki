@@ -36,6 +36,7 @@ Document the multi-site network segmentation and routing model that isolates sec
 - Missing MQTT telemetry from IoT VLAN: inspect MikroTik rules for port `1883` forwarding.
 - qBittorrent shows NYC WAN IP: check NYC `torrent_over_mostar` route is **Active** via `172.16.91.30`, flush connections from `172.16.55.2`, restart qBittorrent to refresh detected external IP.
 - Mostar PublicIP equals NYC: ensure `hacs-public-wan-ip` uses resolve-once + HTTP-by-IP (hostname fetch follows L2TP).
+- Mostar PublicIP empty after daily reboot: script/scheduler need `ftp` policy (ROS 7.13+ `/tool fetch`); without it interactive runs work but scheduler fetch fails.
 
 ## Related
 - [Infrastructure Switching](Infrastructure-Switching)
