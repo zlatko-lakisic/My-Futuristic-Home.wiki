@@ -2,8 +2,7 @@
 
 Source of truth: [`homeassistant/docs_ha/automations_catalog.md`](https://github.com/zlatko-lakisic/My-Futuristic-Home/blob/main/homeassistant/docs_ha/automations_catalog.md)
 
-Catalog of Home Assistant automations on the live system (Jul 2026), grouped by architecture role. Aliases only for entry-related automations. Operational unlock logic is not documented.
-
+Catalog of Home Assistant automations on the live system (Aug 2026), grouped by architecture role. Aliases only for entry-related automations. Operational unlock logic is not documented.
 
 ## Purpose
 
@@ -60,18 +59,18 @@ Docs: [Garden Agentic Watering](Home-Assistant-Irrigation-AI-Watering).
 
 | Entity | State | Role |
 | :--- | :--- | :--- |
-| `automation.east_gate_open_ai_analysis_2` | on | YoLink east gate → snapshot + LLM Vision people alert |
+| `automation.east_gate_open_ai_analysis` | on | YoLink east gate → snapshot + LLM Vision people alert |
 | `automation.west_gate_open_ai_analysis` | on | West gate → same blueprint |
 | `automation.back_yard_gate_open_ai_analysis` | on | Fence / back yard gate → same blueprint |
-| `automation.east_gate_open_ai_analysis` | unavailable | Superseded duplicate |
-| `automation.east_gate_open_notification` | off | Older path via `script.process_ai_analysis_and_notification` |
-| `automation.west_side_gate_notification` | off | Older west gate notify path |
-| `automation.driveway_car_notification` | off | Driveway car occupancy → AI notify script |
+| `automation.near_driveway_zone_ai_analysis` | on | Frigate `driveway_zone` person/car → GIF + LLM zone alert |
+| `automation.near_front_door_zone_ai_analysis` | on | Frigate `near_front_door` person → GIF + LLM (people only) |
 | `automation.east_side_motion` | off | Frigate/event summary blueprint when east motion |
 | `automation.llm_testing` | off | Manual LLM Vision test harness |
 | `automation.test` | off | Scratch event_summary blueprint test |
 
-Docs: [LoRa Perimeter](Infrastructure-LoRaWAN-Perimeter), blueprint `gate_open_llm_vision_people.yaml`.
+Removed / superseded: legacy East/West Gate Open Notification YAML; `driveway_car_notification`.
+
+Docs: [LoRa Perimeter](Infrastructure-LoRaWAN-Perimeter), [Zone Activity AI](Home-Assistant-Zone-Activity-AI), blueprints `gate_open_llm_vision_people.yaml` / `zone_activity_llm_vision.yaml`.
 
 ## Unified climate
 
@@ -98,11 +97,13 @@ Docs: [Unified Climate Control](Home-Assistant-Unified-Climate-Control).
 | `automation.closet_lught_switch_on` / `closet_light_ofg` | on | Guest closet remote (alias typos preserved) |
 | `automation.dim_bedroom_hallway_light` | on | Hallway dimming behavior |
 | `automation.back_yard_motion` | off | Frigate motion → yard lights |
-| `automation.driveway_motion_activated_lights` | off | Driveway motion lights |
-| `automation.front_door_motion` | off | Front door motion lights |
+| `automation.driveway_motion_activated_lights` | on | Frigate `driveway_zone` person/car + dark → `light.flood_lights` |
+| `automation.front_yard_motion_activated_flood_lights` | on | Frigate `near_front_door` person + dark → shared floods |
+| `automation.west_gate_flood_lights` | on | West gate open + dark → `switch.flood_lights_2` |
+| `automation.front_door_motion` | off | Legacy front door motion lights |
 | `automation.ping_z_wave_devices_4` | on | Periodic Z-Wave ping / keep-alive |
 
-Docs: [Zigbee Lighting and Sensors](Home-Assistant-Zigbee-Lighting-and-Sensors), [Z-Wave Network](Home-Assistant-Z-Wave-Network).
+Docs: [Zigbee Lighting and Sensors](Home-Assistant-Zigbee-Lighting-and-Sensors), [Z-Wave Network](Home-Assistant-Z-Wave-Network), [Zone Activity AI](Home-Assistant-Zone-Activity-AI).
 
 ## NFC entry (aliases only)
 
@@ -137,11 +138,10 @@ Details intentionally omitted. See [NFC Entry](Home-Assistant-NFC-Entry).
 
 ## Related
 
-- [Scripts Catalog](Home-Assistant-Scripts-and-Templates)
-- [HACS Plugins](Home-Assistant-HACS-Plugins)
-- [Integrations Catalog](Home-Assistant-Integrations-Catalog)
+- [Scripts Catalog](scripts_catalog.md)
+- [HACS Plugins](hacs_plugins.md)
+- [Integrations Catalog](integrations_catalog.md)
 - File layout: `homeassistant/automations/`
-
 
 ---
 

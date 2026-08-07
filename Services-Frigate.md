@@ -12,21 +12,29 @@ Document Frigate application-level configuration used for object/audio detection
 - Frigate consumes RTSP streams via `go2rtc` restream paths.
 - Detection pipeline uses hardware acceleration and external inference endpoint (`CodeProject.AI` style API configuration).
 - Core outputs:
-  - object and occupancy entities
+  - object and occupancy entities (including **zone** occupancy)
   - snapshots/clips
   - MQTT event stream for HA automations
+- Named zones used by HA (Aug 2026):
+  - `driveway` / `driveway_zone` — person + car alerts and driveway floods
+  - `front_door` / `near_front_door` — people-on-steps alerts and front-yard floods
+- Zone AI + GIF notify path: [Home Assistant Zone Activity AI](Home-Assistant-Zone-Activity-AI)
 
 ## Operational Notes
 - Keep environment-variable based secrets in external env files.
 - Tune `record`, `snapshots`, and camera-specific zones according to retention and alert quality needs.
-- Maintain camera IDs consistently across Frigate config and HA automations.
+- Maintain camera IDs consistently across Frigate config and HA automations (`front_door` = Front Yard camera).
+- Face recognition and LPR are enabled; zone AI may cite plates only when clearly readable.
 
 ## Troubleshooting
 - Missing events in HA: verify MQTT broker credentials and topic flow.
 - High GPU/CPU load: reduce tracked labels or optimize stream role assignment.
 - Camera-specific issues: test local `go2rtc` paths and upstream RTSP source.
+- Wrong notify camera: check blueprint `camera` / `frigate_camera` inputs vs inventory.
 
 ## Related
 - [Infrastructure NVR and Cameras](Infrastructure-NVR-and-Cameras)
 - [Home Assistant Automations](Home-Assistant-Automations)
+- [Home Assistant Zone Activity AI](Home-Assistant-Zone-Activity-AI)
 - [Home Assistant Dashboards](Home-Assistant-Dashboards)
+- Repo: [`services/frigate.md`](https://github.com/zlatko-lakisic/My-Futuristic-Home/blob/main/services/frigate.md), [`docs_ha/frigate_setup.md`](https://github.com/zlatko-lakisic/My-Futuristic-Home/blob/main/homeassistant/docs_ha/frigate_setup.md)

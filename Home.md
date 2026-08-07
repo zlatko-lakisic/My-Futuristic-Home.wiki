@@ -19,7 +19,16 @@ This wiki is the operational and architectural reference for the full `My-Futuri
 | MSNSwitch (HACS) | https://github.com/zlatko-lakisic/hacs-msnswitch |
 | Docker / Traefik stacks | https://git.omega-it.solutions/omegait/docker-infrastructure.git |
 
-## Recent documentation updates (2026-07)
+## Recent documentation updates (2026-08)
+
+- [Home Assistant Zone Activity AI](Home-Assistant-Zone-Activity-AI): Frigate `driveway_zone` / `near_front_door` → GIF + LLM Vision notifies (vehicle details, anti-hallucination, occupancy latch).
+- [Home Assistant Automations](Home-Assistant-Automations): catalog refresh for zone AI, flood lights, removed legacy gate notify YAML.
+- [Home Assistant Blueprints](Home-Assistant-Blueprints): `zone_activity_llm_vision` + gate FALLBACK behavior.
+- [Services Frigate](Services-Frigate): zone names `driveway_zone` / `near_front_door`; Front Yard = `front_door`.
+- [Infrastructure LoRaWAN Perimeter](Infrastructure-LoRaWAN-Perimeter): east gate entity rename; legacy gate notifications removed.
+- [Home Assistant Z-Wave Network](Home-Assistant-Z-Wave-Network): driveway / front-yard / west-gate flood lighting.
+
+## Earlier documentation updates (2026-07)
 
 - [Home Assistant Z-Wave Network](Home-Assistant-Z-Wave-Network): live Z-Wave JS mesh inventory and mesh notes.
 - [Home Assistant Zigbee Lighting and Sensors](Home-Assistant-Zigbee-Lighting-and-Sensors): ZHA / SONOFF coordinator, IKEA lighting, Aqara presence.
@@ -53,6 +62,7 @@ This wiki is the operational and architectural reference for the full `My-Futuri
 ## Home Assistant
 - [Home Assistant Architecture](Home-Assistant-Architecture)
 - [Home Assistant Automations](Home-Assistant-Automations)
+- [Home Assistant Zone Activity AI](Home-Assistant-Zone-Activity-AI)
 - [Home Assistant Scripts and Templates](Home-Assistant-Scripts-and-Templates)
 - [Home Assistant HACS Plugins](Home-Assistant-HACS-Plugins)
 - [Home Assistant Dashboards](Home-Assistant-Dashboards)

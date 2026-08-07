@@ -27,7 +27,8 @@ Provide a practical checklist for diagnosing configuration, automation, and inte
 
 ## Troubleshooting
 - `command_line` package sensors absent: verify both YAML and Python helper were deployed.
-- AI notifications degraded: confirm Frigate events, LLM script execution, and notify service mapping.
+- AI notifications degraded: confirm Frigate zone occupancy, LLM Vision run, junk/fallback helpers (`gate_ai_last_*`), and notify service mapping. See [Zone Activity AI](Home-Assistant-Zone-Activity-AI).
+- Gate AI without people: FALLBACK may still notify “gate opened” with GIF; PEOPLE requires classification or Frigate person fallback.
 - Discovery/device flakiness: inspect radio topology, bridge repeaters, and protocol-specific coordinator health.
 
 ### Mikrotik Router (HACS / `tomaae/homeassistant-mikrotik_router`)
