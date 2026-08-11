@@ -13,8 +13,8 @@ Document reusable blueprints and how they are consumed by automations/scripts/te
 
 ## How It Works
 - Custom and imported blueprints provide reusable trigger/action templates.
-- Gate AI blueprint centralizes gate-open trigger, LLM analysis, notification composition, and people-based notify routing (FALLBACK still notifies with GIF when vision junk).
-- Zone Activity AI blueprint turns Frigate zone occupancy (driveway person/car, front-door people) into a coalesced GIF + factual LLM notify; latches occupancy for fallback; vehicle color/make/plate when readable.
+- Gate AI blueprint centralizes gate-open trigger, LLM analysis, notification composition, and PEOPLE/DOG notify routing (FALLBACK still notifies with GIF when vision junk). Dogs are not labeled as people.
+- Zone Activity AI blueprint turns Frigate zone occupancy (driveway person/car, front-door people) into a coalesced GIF + factual LLM notify; car-first capture starts immediately and waits for Frigate LPR before the description (Family Car vs unknown plate).
 - Smart sequential watering blueprint wraps sun/manual triggers and passes zone catalogs + helpers into `script.ai_sequential_watering`.
 - Automations reference blueprints using `use_blueprint` and provide instance-specific inputs (`homeassistant/includes/smart_watering_*`).
 
