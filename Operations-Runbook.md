@@ -22,6 +22,10 @@ This runbook covers the safe workflow for syncing Home Assistant configuration b
   - `powershell -ExecutionPolicy Bypass -File scripts/sync_homeassistant_config.ps1 -Direction Pull`
 - Override destination with `-ConfigRoot` when deploying to another HA host.
 
+## HAOS host SSH
+- Port **22222** (`root`, key-only). Allowlist is the same LAN CIDRs as `packages/scrub_local_ip_bans.py`.
+- Details: repo `homeassistant/docs_ha/haos_ssh.md`.
+
 ## Troubleshooting
 - `Config path not reachable`: verify SMB path and credentials to `\\192.168.89.25\config`.
 - Missing repo files: script logs "Skip missing file/source" warnings; create missing file or adjust include model.
