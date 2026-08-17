@@ -59,13 +59,13 @@ Docs: [Garden Agentic Watering](Home-Assistant-Irrigation-AI-Watering).
 
 | Entity | State | Role |
 | :--- | :--- | :--- |
-| `automation.east_gate_open_ai_analysis` | on | YoLink east gate → snapshot + LLM Vision people alert |
+| `automation.east_gate_open_ai_analysis` | on | YoLink east gate → snapshot + Comstar Vision people alert |
 | `automation.west_gate_open_ai_analysis` | on | West gate → same blueprint |
 | `automation.back_yard_gate_open_ai_analysis` | on | Fence / back yard gate → same blueprint |
 | `automation.near_driveway_zone_ai_analysis` | on | Frigate `driveway_zone` person/car → GIF + LLM zone alert |
 | `automation.near_front_door_zone_ai_analysis` | on | Frigate `near_front_door` person → GIF + LLM (people only) |
 | `automation.east_side_motion` | off | Frigate/event summary blueprint when east motion |
-| `automation.llm_testing` | off | Manual LLM Vision test harness |
+| `automation.llm_testing` | off | Manual LLM Vision test harness (legacy) |
 | `automation.test` | off | Scratch event_summary blueprint test |
 
 Removed / superseded: legacy East/West Gate Open Notification YAML; `driveway_car_notification`.

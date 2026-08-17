@@ -21,7 +21,7 @@ This wiki is the operational and architectural reference for the full `My-Futuri
 
 ## Recent documentation updates (2026-08)
 
-- [Home Assistant Zone Activity AI](Home-Assistant-Zone-Activity-AI): Frigate `driveway_zone` / `near_front_door` → GIF + LLM Vision notifies (vehicle details, anti-hallucination, occupancy latch).
+- [Home Assistant Zone Activity AI](Home-Assistant-Zone-Activity-AI): Frigate `driveway_zone` / `near_front_door` → GIF + Comstar Vision notifies (vehicle details, anti-hallucination, occupancy latch).
 - [Home Assistant Automations](Home-Assistant-Automations): catalog refresh for zone AI, flood lights, removed legacy gate notify YAML.
 - [Home Assistant Blueprints](Home-Assistant-Blueprints): `zone_activity_llm_vision` + gate FALLBACK behavior.
 - [Services Frigate](Services-Frigate): zone names `driveway_zone` / `near_front_door`; Front Yard = `front_door`.
