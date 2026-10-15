@@ -14,11 +14,13 @@ Capture the physical rack layout and host hardware roles used by the platform.
   - NAS1 and NAS2 storage tiers
   - Beelink management host (Traefik/UniFi)
   - Pine64 MQTT broker
+- Roaming MikroTik `Kuca-Roaming` (RB951Ui-2HnD, serial `628105BB1449`) is a travel router and is not installed in the cabinet. LAN `192.168.86.1/24`. See [Infrastructure Networking](Infrastructure-Networking).
 
 ## Operational Notes
 - Hardware placement aligns with cable paths and thermal requirements in the rack.
 - Beelink and NVR are multi-homed to optimize management vs workload paths.
 - Storage and message-bus hosts are intentionally separated from HA runtime.
+- `Kuca-Roaming` moves with travel. Its upstream SSID and passphrase live on the router, not in git.
 
 ## Troubleshooting
 - Hardware instability after power events: validate switch/MSN watchdog dependencies.

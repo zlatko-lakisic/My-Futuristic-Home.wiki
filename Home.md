@@ -19,6 +19,11 @@ This wiki is the operational and architectural reference for the full `My-Futuri
 | MSNSwitch (HACS) | https://github.com/zlatko-lakisic/hacs-msnswitch |
 | Docker / Traefik stacks | https://git.omega-it.solutions/omegait/docker-infrastructure.git |
 
+## Recent documentation updates (2026-10)
+
+- [Infrastructure Networking](Infrastructure-Networking): travel router `Kuca-Roaming` (`192.168.86.0/24`, L2TP `172.16.91.25`), dual WAN, automatic channel follow, open hotel Wi-Fi, and the captive-portal limitation.
+- [Infrastructure Hardware](Infrastructure-Hardware): `Kuca-Roaming` recorded as a roaming device, outside the 9U rack.
+
 ## Recent documentation updates (2026-08)
 
 - [Home Assistant Zone Activity AI](Home-Assistant-Zone-Activity-AI): Frigate `driveway_zone` / `near_front_door` → GIF + Comstar Vision notifies (vehicle details, anti-hallucination, occupancy latch).

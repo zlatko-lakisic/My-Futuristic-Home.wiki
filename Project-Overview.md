@@ -19,7 +19,7 @@
 - https://git.omega-it.solutions/omegait/docker-infrastructure.git
 
 ## How It Works
-- The network is split into perimeter, home LAN, home WiFi, and isolated IoT segments.
+- The network is split into perimeter, home LAN, home WiFi, and isolated IoT segments. Mostar dials back to NYC over L2TP. The travel router `Kuca-Roaming` does the same from `192.168.86.0/24` when it is not already on a home LAN.
 - Home Assistant is the automation orchestrator and consumes sensors/events from local and cloud integrations.
 - Frigate + GPU-backed inference provide camera detection pipelines and notification triggers.
 - MQTT acts as a stable event bus between subsystems.
